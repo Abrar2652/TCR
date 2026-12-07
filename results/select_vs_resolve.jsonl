@@ -1,0 +1,102 @@
+{"name": "Depots/p01/plan-3", "mstar_size": 3, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.2}
+{"name": "Depots/p01/plan-2", "mstar_size": 4, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.2}
+{"name": "Blocksworld-GTOHP/p01/plan-2", "mstar_size": 30, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.7}
+{"name": "Entertainment/pfile03/plan-1", "mstar_size": 4, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 1, "gw_window": 1, "recall": null, "stage": "ok", "seconds": 3.5}
+{"name": "Blocksworld-GTOHP/p01/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 3.7}
+{"name": "Monroe-Fully-Observable/pfile07-p-0058-fix-water-main-5-tlt/plan-1", "mstar_size": 8, "mstar_complete": true, "n_consistent_in_mstar": 2, "evaluated": 2, "gw_L": 0.64, "gw_window": 0.33, "recall": 1, "stage": "ok", "seconds": 4.9}
+{"name": "Monroe-Fully-Observable/pfile08-p-0078-plow-road-5-tlt/plan-1", "mstar_size": 3, "mstar_complete": true, "n_consistent_in_mstar": 2, "evaluated": 2, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 5.2}
+{"name": "Monroe-Fully-Observable/pfile07-p-0058-fix-water-main-5-tlt/plan-2", "mstar_size": 2, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 0.395, "gw_window": 0.26666666666666666, "recall": 1, "stage": "ok", "seconds": 5.3}
+{"name": "Depots/p01/plan-1", "mstar_size": 168, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 6.0}
+{"name": "Monroe-Fully-Observable/pfile01-p-0092-set-up-shelter-no-pref-tlt/plan-1", "mstar_size": 112, "mstar_complete": true, "n_consistent_in_mstar": 28, "evaluated": 28, "gw_L": 0.7667857142857143, "gw_window": 0.3059523809523809, "recall": null, "stage": "ok", "seconds": 6.3}
+{"name": "Monroe-Fully-Observable/pfile05-p-0090-quell-riot-7-tlt/plan-1", "mstar_size": 26, "mstar_complete": true, "n_consistent_in_mstar": 26, "evaluated": 26, "gw_L": 1, "gw_window": 0.5384615384615384, "recall": 1, "stage": "ok", "seconds": 6.4}
+{"name": "Monroe-Fully-Observable/pfile09-p-0026-clear-road-tree-9-tlt/plan-1", "mstar_size": 9, "mstar_complete": true, "n_consistent_in_mstar": 7, "evaluated": 7, "gw_L": 1, "gw_window": 0.9428571428571428, "recall": 0.9357142857142857, "stage": "ok", "seconds": 7.9}
+{"name": "Monroe-Fully-Observable/pfile15-p-0081-clear-road-tree-1-tlt/plan-1", "mstar_size": 4, "mstar_complete": true, "n_consistent_in_mstar": 4, "evaluated": 4, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 4.0}
+{"name": "Monroe-Fully-Observable/pfile15-p-0081-clear-road-tree-1-tlt/plan-2", "mstar_size": 8, "mstar_complete": true, "n_consistent_in_mstar": 6, "evaluated": 6, "gw_L": 0.91, "gw_window": 0.4916666666666667, "recall": 1, "stage": "ok", "seconds": 4.0}
+{"name": "Monroe-Fully-Observable/pfile17-p-0005-clear-road-wreck-2-tlt/plan-1", "mstar_size": 42, "mstar_complete": true, "n_consistent_in_mstar": 16, "evaluated": 16, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 4.2}
+{"name": "Monroe-Fully-Observable/pfile11-p-0026-clear-road-tree-11-tlt/plan-1", "mstar_size": 6, "mstar_complete": true, "n_consistent_in_mstar": 5, "evaluated": 5, "gw_L": 0.6719999999999999, "gw_window": 0.43, "recall": 1, "stage": "ok", "seconds": 9.0}
+{"name": "Monroe-Partially-Observable/pfile01-p-0014-fix-power-line-4/plan-1", "mstar_size": 2, "mstar_complete": true, "n_consistent_in_mstar": 2, "evaluated": 2, "gw_L": 1, "gw_window": 1, "recall": null, "stage": "ok", "seconds": 2.9}
+{"name": "Monroe-Fully-Observable/pfile19-p-0037-clear-road-hazard-3-tlt/plan-1", "mstar_size": 36, "mstar_complete": true, "n_consistent_in_mstar": 24, "evaluated": 24, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 5.4}
+{"name": "Monroe-Fully-Observable/pfile16-p-0062-clear-road-hazard-1-tlt/plan-2", "mstar_size": 48, "mstar_complete": true, "n_consistent_in_mstar": 48, "evaluated": 48, "gw_L": 1, "gw_window": 0.9375, "recall": 0.9166666666666666, "stage": "ok", "seconds": 8.1}
+{"name": "Monroe-Partially-Observable/pfile05-p-0100-fix-water-main-1/plan-1", "mstar_size": 1, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 0.9, "gw_window": 0.5625, "recall": 1, "stage": "ok", "seconds": 2.3}
+{"name": "Monroe-Fully-Observable/pfile12-p-0097-clear-road-tree-9-tlt/plan-1", "mstar_size": 28, "mstar_complete": true, "n_consistent_in_mstar": 18, "evaluated": 18, "gw_L": 1, "gw_window": 0.9333333333333333, "recall": 1, "stage": "ok", "seconds": 14.2}
+{"name": "Monroe-Partially-Observable/pfile06-p-0090-quell-riot-7/plan-1", "mstar_size": 15, "mstar_complete": true, "n_consistent_in_mstar": 15, "evaluated": 15, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 4.7}
+{"name": "Monroe-Fully-Observable/pfile16-p-0062-clear-road-hazard-1-tlt/plan-1", "mstar_size": 64, "mstar_complete": true, "n_consistent_in_mstar": 64, "evaluated": 60, "gw_L": 1, "gw_window": 0.3333333333333333, "recall": 1, "stage": "ok", "seconds": 13.0}
+{"name": "Monroe-Fully-Observable/pfile12-p-0097-clear-road-tree-9-tlt/plan-2", "mstar_size": 28, "mstar_complete": true, "n_consistent_in_mstar": 18, "evaluated": 18, "gw_L": 1, "gw_window": 0.9333333333333333, "recall": 1, "stage": "ok", "seconds": 14.2}
+{"name": "Monroe-Partially-Observable/pfile07-p-0066-clear-road-wreck-10/plan-1", "mstar_size": 252, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 7.6}
+{"name": "Monroe-Partially-Observable/pfile07-p-0066-clear-road-wreck-10/plan-2", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 9.2}
+{"name": "Monroe-Fully-Observable/pfile19-p-0037-clear-road-hazard-3-tlt/plan-2", "mstar_size": 60, "mstar_complete": true, "n_consistent_in_mstar": 60, "evaluated": 60, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 16.2}
+{"name": "Monroe-Partially-Observable/pfile10-p-0092-set-up-shelter-6/plan-1", "mstar_size": 7, "mstar_complete": true, "n_consistent_in_mstar": 6, "evaluated": 6, "gw_L": 1, "gw_window": 0.9166666666666666, "recall": 1, "stage": "ok", "seconds": 8.5}
+{"name": "Monroe-Partially-Observable/pfile12-p-0031-provide-temp-heat-4/plan-2", "mstar_size": 4, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 0.68, "gw_window": 0.35333333333333333, "recall": 1, "stage": "ok", "seconds": 5.4}
+{"name": "Monroe-Partially-Observable/pfile08-p-0026-clear-road-tree-17/plan-1", "mstar_size": 6, "mstar_complete": true, "n_consistent_in_mstar": 3, "evaluated": 3, "gw_L": 0.6066666666666667, "gw_window": 0.5016666666666667, "recall": 1, "stage": "ok", "seconds": 12.8}
+{"name": "Monroe-Partially-Observable/pfile12-p-0031-provide-temp-heat-4/plan-1", "mstar_size": 30, "mstar_complete": true, "n_consistent_in_mstar": 12, "evaluated": 12, "gw_L": 0.28375, "gw_window": 0.12916666666666665, "recall": 1, "stage": "ok", "seconds": 10.2}
+{"name": "Monroe-Partially-Observable/pfile11-p-0052-provide-temp-heat-10/plan-1", "mstar_size": 140, "mstar_complete": true, "n_consistent_in_mstar": 40, "evaluated": 40, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 10.4}
+{"name": "Monroe-Fully-Observable/pfile20-p-0037-clear-road-hazard-4-tlt/plan-1", "mstar_size": 150, "mstar_complete": true, "n_consistent_in_mstar": 120, "evaluated": 60, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 20.5}
+{"name": "Blocksworld-GTOHP/p03/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 31.1}
+{"name": "Blocksworld-GTOHP/p02/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 31.1}
+{"name": "Rover-GTOHP/p01/plan-3", "mstar_size": 18, "mstar_complete": true, "n_consistent_in_mstar": 4, "evaluated": 4, "gw_L": 0.35125, "gw_window": 0.2275, "recall": 0.8662207357859532, "stage": "ok", "seconds": 1.1}
+{"name": "Rover-GTOHP/p01/plan-2", "mstar_size": 6, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 1.8}
+{"name": "Monroe-Partially-Observable/pfile14-p-0017-clear-road-tree-13/plan-1", "mstar_size": 7, "mstar_complete": true, "n_consistent_in_mstar": 4, "evaluated": 4, "gw_L": 1, "gw_window": 0.7316666666666667, "recall": 1, "stage": "ok", "seconds": 9.3}
+{"name": "Rover-GTOHP/p01/plan-4", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.7}
+{"name": "Monroe-Partially-Observable/pfile16-p-0059-clear-road-hazard-9/plan-1", "mstar_size": 6, "mstar_complete": true, "n_consistent_in_mstar": 3, "evaluated": 3, "gw_L": 0.5183333333333333, "gw_window": 0.2577777777777778, "recall": 1, "stage": "ok", "seconds": 7.4}
+{"name": "Rover-GTOHP/p01/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 52, "evaluated": 52, "gw_L": 0.3459615384615385, "gw_window": 0.2001923076923077, "recall": 0.8520258367586612, "stage": "ok", "seconds": 4.5}
+{"name": "Rover-GTOHP/p02/plan-4", "mstar_size": 135, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 2.5}
+{"name": "Rover-GTOHP/p02/plan-3", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 3.1}
+{"name": "Rover-GTOHP/p03/plan-2", "mstar_size": 18, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.3}
+{"name": "Rover-GTOHP/p02/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 3.6}
+{"name": "Rover-GTOHP/p02/plan-2", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 3.8}
+{"name": "Rover-GTOHP/p02/plan-5", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 2.5}
+{"name": "Rover-GTOHP/p03/plan-3", "mstar_size": 25, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.6}
+{"name": "Monroe-Partially-Observable/pfile18-p-0086-provide-temp-heat-4/plan-1", "mstar_size": 36, "mstar_complete": true, "n_consistent_in_mstar": 36, "evaluated": 36, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 9.6}
+{"name": "Rover-GTOHP/p03/plan-5", "mstar_size": 9, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.4}
+{"name": "Rover-GTOHP/p03/plan-4", "mstar_size": 30, "mstar_complete": true, "n_consistent_in_mstar": 24, "evaluated": 24, "gw_L": 0.31375000000000003, "gw_window": 0.19902777777777778, "recall": 0.9695121951219512, "stage": "ok", "seconds": 1.9}
+{"name": "Rover-GTOHP/p03/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 3.2}
+{"name": "Satellite-GTOHP/p01/plan-1", "mstar_size": 2, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.2}
+{"name": "Monroe-Partially-Observable/pfile09-p-0026-clear-road-tree-14/plan-1", "mstar_size": 36, "mstar_complete": true, "n_consistent_in_mstar": 21, "evaluated": 21, "gw_L": 0.7902380952380953, "gw_window": 0.6491666666666667, "recall": 1, "stage": "ok", "seconds": 21.3}
+{"name": "Satellite-GTOHP/p01/plan-2", "mstar_size": 24, "mstar_complete": true, "n_consistent_in_mstar": 4, "evaluated": 4, "gw_L": 0.7175, "gw_window": 0.7291666666666666, "recall": 0.7454212454212454, "stage": "ok", "seconds": 0.5}
+{"name": "Satellite-GTOHP/p02/plan-1", "mstar_size": 16, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.6}
+{"name": "Monroe-Partially-Observable/pfile17-p-0030-provide-temp-heat-8/plan-1", "mstar_size": 42, "mstar_complete": true, "n_consistent_in_mstar": 30, "evaluated": 30, "gw_L": 0.5271666666666667, "gw_window": 0.4802222222222222, "recall": 0.632962962962963, "stage": "ok", "seconds": 13.8}
+{"name": "Monroe-Partially-Observable/pfile16-p-0059-clear-road-hazard-9/plan-2", "mstar_size": 120, "mstar_complete": true, "n_consistent_in_mstar": 14, "evaluated": 14, "gw_L": 0.7514285714285714, "gw_window": 0.40148809523809526, "recall": 1, "stage": "ok", "seconds": 14.4}
+{"name": "Satellite-GTOHP/p03/plan-1", "mstar_size": 1, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 0.88, "gw_window": 0.8866666666666667, "recall": 1, "stage": "ok", "seconds": 0.7}
+{"name": "Rover-GTOHP/p03/plan-6", "mstar_size": 216, "mstar_complete": true, "n_consistent_in_mstar": 54, "evaluated": 54, "gw_L": 0.04175925925925926, "gw_window": 0.029753086419753088, "recall": 1, "stage": "ok", "seconds": 5.6}
+{"name": "Satellite-GTOHP/p02/plan-2", "mstar_size": 36, "mstar_complete": true, "n_consistent_in_mstar": 6, "evaluated": 6, "gw_L": 0.5841666666666667, "gw_window": 0.5761111111111111, "recall": 1, "stage": "ok", "seconds": 4.7}
+{"name": "Satellite-GTOHP/p02/plan-3", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 5.4}
+{"name": "Satellite-GTOHP/p02/plan-4", "mstar_size": 288, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 6.1}
+{"name": "Satellite-GTOHP/p03/plan-3", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 36, "evaluated": 36, "gw_L": 0.6784722222222223, "gw_window": 0.5896296296296296, "recall": 1, "stage": "ok", "seconds": 5.4}
+{"name": "Satellite-GTOHP/p03/plan-4", "mstar_size": 144, "mstar_complete": true, "n_consistent_in_mstar": 24, "evaluated": 24, "gw_L": 0.7008333333333333, "gw_window": 0.6277777777777778, "recall": 0.7245525727069352, "stage": "ok", "seconds": 4.5}
+{"name": "Transport/pfile04/plan-1", "mstar_size": 11, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.3}
+{"name": "Satellite-GTOHP/p03/plan-2", "mstar_size": 64, "mstar_complete": true, "n_consistent_in_mstar": 32, "evaluated": 32, "gw_L": 0.48343749999999996, "gw_window": 0.49479166666666663, "recall": 0.770625, "stage": "ok", "seconds": 7.5}
+{"name": "Transport/pfile06/plan-1", "mstar_size": 1, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.5}
+{"name": "Transport/pfile05/plan-1", "mstar_size": 38, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 2.9}
+{"name": "Monroe-Partially-Observable/pfile19-p-0084-provide-temp-heat-2/plan-1", "mstar_size": 120, "mstar_complete": true, "n_consistent_in_mstar": 120, "evaluated": 60, "gw_L": 0.9015, "gw_window": 0.549875, "recall": 1, "stage": "ok", "seconds": 23.2}
+{"name": "Transport/pfile08/plan-2", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 3.2}
+{"name": "Rover-GTOHP/p04/plan-3", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 19.4}
+{"name": "Transport/pfile09/plan-1", "mstar_size": 26, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 2.5}
+{"name": "Transport/pfile09/plan-2", "mstar_size": 30, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 1.1}
+{"name": "Transport/pfile09/plan-3", "mstar_size": 2, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.8}
+{"name": "Transport/pfile11/plan-1", "mstar_size": 3, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.5}
+{"name": "Transport/pfile13/plan-1", "mstar_size": 3, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 1.0}
+{"name": "Monroe-Partially-Observable/pfile20-p-0080-provide-temp-heat-5/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 96, "evaluated": 60, "gw_L": 1, "gw_window": 0.5050925925925925, "recall": 0.8566666666666667, "stage": "ok", "seconds": 30.5}
+{"name": "Transport/pfile10/plan-1", "mstar_size": 1, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 2.0}
+{"name": "Transport/pfile13/plan-2", "mstar_size": 8, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 0.6}
+{"name": "Transport/pfile14/plan-2", "mstar_size": 1, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 1.0}
+{"name": "Transport/pfile13/plan-3", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 2.1}
+{"name": "Transport/pfile08/plan-3", "mstar_size": 132, "mstar_complete": true, "n_consistent_in_mstar": 1, "evaluated": 1, "gw_L": 1, "gw_window": 1, "recall": 1, "stage": "ok", "seconds": 11.4}
+{"name": "Transport/pfile14/plan-1", "mstar_size": 110, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 4.0}
+{"name": "Transport/pfile08/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 16.8}
+{"name": "Transport/pfile14/plan-3", "mstar_size": 18, "mstar_complete": true, "n_consistent_in_mstar": 2, "evaluated": 2, "gw_L": 0.6, "gw_window": 0.595, "recall": 0.6, "stage": "ok", "seconds": 8.8}
+{"name": "Depots/p07/plan-2", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 71.8}
+{"name": "Satellite-GTOHP/p04/plan-2", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 32.6}
+{"name": "Rover-GTOHP/p04/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 43.3}
+{"name": "Rover-GTOHP/p06/plan-2", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 50.2}
+{"name": "Rover-GTOHP/p04/plan-2", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 55.5}
+{"name": "Satellite-GTOHP/p04/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 114, "evaluated": 60, "gw_L": 0.044083333333333335, "gw_window": 0.03966666666666667, "recall": 0.5627777777777778, "stage": "ok", "seconds": 51.7}
+{"name": "Satellite-GTOHP/p08/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 79, "evaluated": 60, "gw_L": 0.022833333333333334, "gw_window": 0.022111111111111113, "recall": 0.3786111111111111, "stage": "ok", "seconds": 49.3}
+{"name": "Woodworking/09--p03-complete/plan-2", "mstar_size": 13, "mstar_complete": true, "n_consistent_in_mstar": 13, "evaluated": 13, "gw_L": 0.775, "gw_window": 0.5076923076923077, "recall": 1, "stage": "ok", "seconds": 49.8}
+{"name": "Woodworking/09--p03-complete/plan-1", "mstar_size": 126, "mstar_complete": true, "n_consistent_in_mstar": 126, "evaluated": 60, "gw_L": 1, "gw_window": 0.45046296296296295, "recall": 0.8876190476190475, "stage": "ok", "seconds": 172.6}
+{"name": "Depots/p16/plan-4", "mstar_size": 18, "mstar_complete": true, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 16.5}
+{"name": "Blocksworld-GTOHP/p03/plan-2", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 43.0}
+{"name": "Rover-GTOHP/p06/plan-1", "mstar_size": 300, "mstar_complete": false, "n_consistent_in_mstar": 0, "stage": "ok", "seconds": 77.1}
+{"name": "Hiking/p15/plan-1", "mstar_size": 3, "mstar_complete": true, "n_consistent_in_mstar": 3, "evaluated": 3, "gw_L": 0.12833333333333335, "gw_window": 0.14444444444444446, "recall": 1, "stage": "ok", "seconds": 461.5}
+{"name": "Depots/p17/plan-2", "stage": "no_pool", "seconds": 1206.4}
+{"name": "Hiking/p01/plan-3", "stage": "no_pool", "seconds": 1212.0}
+{"name": "Hiking/p01/plan-4", "stage": "no_pool", "seconds": 1213.0}

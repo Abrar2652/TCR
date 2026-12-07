@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcr"
+version = "1.0.0"
+description = "Precision-aware repair of hierarchical task network (HTN) domains"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []          # the tcr library itself is standard-library only
+
+[project.optional-dependencies]
+experiments = ["clingo==5.8.0", "numpy>=1.26"]
+figures = ["matplotlib>=3.8", "numpy>=1.26"]
+llm = ["anthropic>=0.46"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]

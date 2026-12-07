@@ -1,0 +1,40 @@
+{
+ "census": {
+  "methods:all": 7686,
+  "methods:antichain_no_units": 17,
+  "methods:chain": 342,
+  "methods:duplicate_structure": 4701,
+  "methods:lt2_subtasks": 2612,
+  "methods:nonchain_kept": 14,
+  "tasknets:all": 513,
+  "tasknets:antichain_no_units": 52,
+  "tasknets:duplicate_structure": 242,
+  "tasknets:excluded_n_gt_12_nonchain": 36,
+  "tasknets:lt2_subtasks": 183,
+  "unfolded:all": 513,
+  "unfolded:chain_or_antichain": 16,
+  "unfolded:duplicate_or_size": 439,
+  "unfolded:nonchain_kept": 58
+ },
+ "kept": {
+  "methods": 14,
+  "synthetic": 583,
+  "tasknets": 0,
+  "unfolded": 58
+ },
+ "kept_per_domain": {
+  "methods:ipc2020:Monroe-Fully-Observable": 2,
+  "methods:ipc2020:Monroe-Partially-Observable": 2,
+  "methods:ipc2023:Ultralight-Cockpit": 10,
+  "unfolded:ipc2020:Barman-BDI": 6,
+  "unfolded:ipc2020:PCP": 17,
+  "unfolded:ipc2020:Rover": 8,
+  "unfolded:ipc2020:Satellite": 6,
+  "unfolded:ipc2020:Transport": 8,
+  "unfolded:ipc2020:UM-Translog": 2,
+  "unfolded:ipc2020:Woodworking": 7,
+  "unfolded:ipc2023:Colouring": 3,
+  "unfolded:ipc2023:Ultralight-Cockpit": 1
+ },
+ "max_n": 12
+}

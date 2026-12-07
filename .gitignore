@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+
+# benchmark downloads (see data/README.md)
+data/*
+!data/README.md
+
+# run logs
+logs/
+
+# regenerable outputs larger than 100 MB (python reproduce.py stage po_learner / po_nonchain)
+results/po_learner_runs.jsonl
+results/po_nonchain_runs.jsonl

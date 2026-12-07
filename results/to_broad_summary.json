@@ -1,0 +1,68 @@
+{
+ "openai-gpt-oss-120b-high": {
+  "n_cases": 138,
+  "not_completed": 1,
+  "target_executable_and_goal": 138,
+  "broad_exact": {
+   "n": 46,
+   "mean_precision": 0.41352904744124447,
+   "pooled_precision": {
+    "numerator": 11976,
+    "denominator": 79523
+   },
+   "mean_recall_scope": 0.5733932176795818,
+   "n_with_scope_positives": 30,
+   "mean_recall_scope_solutions": 0.5054945054945055,
+   "n_with_scope_solutions": 14,
+   "pooled_member_given_repaired_solution": {
+    "numerator": 59,
+    "denominator": 128
+   },
+   "cases_with_a_nonmember_solution": 9
+  },
+  "siblings": {
+   "n": 252,
+   "executable_and_goal": 252,
+   "gold_accepts": 252,
+   "flawed_accepts": 6,
+   "repaired_full_accepts": 18,
+   "newly_accepted_by_repair": 15,
+   "broken_by_repair": 3,
+   "over_pruned_alphabet": 10,
+   "cases_with_siblings": 111
+  }
+ },
+ "openai-o4-mini-high": {
+  "n_cases": 144,
+  "not_completed": 1,
+  "target_executable_and_goal": 144,
+  "broad_exact": {
+   "n": 47,
+   "mean_precision": 0.4580494387318745,
+   "pooled_precision": {
+    "numerator": 15634,
+    "denominator": 84015
+   },
+   "mean_recall_scope": 0.6111351838697655,
+   "n_with_scope_positives": 31,
+   "mean_recall_scope_solutions": 0.5384615384615384,
+   "n_with_scope_solutions": 15,
+   "pooled_member_given_repaired_solution": {
+    "numerator": 61,
+    "denominator": 153
+   },
+   "cases_with_a_nonmember_solution": 10
+  },
+  "siblings": {
+   "n": 260,
+   "executable_and_goal": 260,
+   "gold_accepts": 260,
+   "flawed_accepts": 6,
+   "repaired_full_accepts": 12,
+   "newly_accepted_by_repair": 9,
+   "broken_by_repair": 3,
+   "over_pruned_alphabet": 10,
+   "cases_with_siblings": 116
+  }
+ }
+}

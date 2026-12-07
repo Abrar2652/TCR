@@ -1,0 +1,17 @@
+{
+ "config": "{'model_cap': 20000, 'time_limit': 900, 'extra_layers': 2, 'eval_cap': 400, 'per_case_timeout_s': 10800}",
+ "n_instances": 122,
+ "stages": "{'ok': 118, 'min_cost_not_certified': 3, 'timeout': 1}",
+ "n_ok": 118,
+ "n_all_three_layers_certified": 6,
+ "n_min_layer_certified": 36,
+ "n_min_layer_contains_precise_repair": 56,
+ "n_min_layer_without_precise_repair": 62,
+ "imprecise at minimum: none found; a layer is capped or sampled (not certified)": 55,
+ "imprecise at minimum: precise repair found at min+1": 7,
+ "imprecise_gold_restoration_minus_min_cost_median": 9.0,
+ "imprecise_gold_restoration_minus_min_cost_max": 98,
+ "imprecise_mean_gain_in_best_precision_within_two_layers": 0.10213872906111,
+ "layer_sizes_median": "[42.0, 13245.0, 19566.0]",
+ "layers_complete": "[95, 40, 9]"
+}

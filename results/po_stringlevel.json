@@ -1,0 +1,37 @@
+{
+ "max_n": 8,
+ "skipped_n_gt_max": 0,
+ "all": {
+  "n": 775,
+  "string_identified": 775,
+  "string_queries_mean": 2.0438709677419356,
+  "string_queries_max": 4,
+  "extension_queries_mean": 1.9329032258064516,
+  "units_where_string_classes_fewer": 228,
+  "units_gold_class_has_several_orders": 188,
+  "mean_classes_string": 4.230967741935484,
+  "mean_classes_extension": 5.354838709677419
+ },
+ "repeated_labels": {
+  "n": 399,
+  "string_identified": 399,
+  "string_queries_mean": 2.288220551378446,
+  "string_queries_max": 4,
+  "extension_queries_mean": 2.2656641604010024,
+  "units_where_string_classes_fewer": 228,
+  "units_gold_class_has_several_orders": 188,
+  "mean_classes_string": 4.7293233082706765,
+  "mean_classes_extension": 6.912280701754386
+ },
+ "distinct_labels": {
+  "n": 376,
+  "string_identified": 376,
+  "string_queries_mean": 1.7845744680851063,
+  "string_queries_max": 4,
+  "extension_queries_mean": 1.5797872340425532,
+  "units_where_string_classes_fewer": 0,
+  "units_gold_class_has_several_orders": 0,
+  "mean_classes_string": 3.702127659574468,
+  "mean_classes_extension": 3.702127659574468
+ }
+}

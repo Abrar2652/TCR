@@ -1,0 +1,106 @@
+{
+ "tiny_exhaustive": {
+  "cases": 43684,
+  "by_class": {
+   "separated": {
+    "n": 12240,
+    "independent_exact": 12240,
+    "independent_minimal": 12240
+   },
+   "cover_between_removed": {
+    "n": 17400,
+    "independent_exact": 0,
+    "independent_minimal": 0
+   },
+   "shared_cover_neighbour": {
+    "n": 14044,
+    "independent_exact": 14044,
+    "independent_minimal": 14044
+   }
+  },
+  "failures": [],
+  "brute_checked": 1374,
+  "missing_only_pq": true,
+  "n_failures": 0
+ },
+ "minimal_failing_witness": {
+  "order": "p<q (2-chain)",
+  "independent_additions": [],
+  "joint_minimum": [
+   [
+    0,
+    1
+   ]
+  ],
+  "independent_precision": 0.5
+ },
+ "ipc_by_k": {
+  "1": {
+   "n": 775,
+   "unordered": 0.2817357910906298,
+   "independent": 1.0,
+   "joint": 1.0,
+   "frac_independent_exact": 1,
+   "frac_with_cover_between_removed": 0,
+   "mean_missing_pairs": 0,
+   "mean_joint_edges": 1.367741935483871,
+   "mean_independent_edges": 1.367741935483871,
+   "independent_domain_macro": 1.0,
+   "unordered_domain_macro": 0.34715100678448746,
+   "per_domain_independent": {
+    "Barman-BDI": 1.0,
+    "Monroe-Fully-Observable": 1.0,
+    "Monroe-Partially-Observable": 1.0,
+    "PCP": 1.0,
+    "Rover": 1.0,
+    "Satellite": 1.0,
+    "Transport": 1.0,
+    "UM-Translog": 1.0,
+    "Woodworking": 1.0
+   }
+  },
+  "2": {
+   "n": 903,
+   "unordered": 0.08718557190317987,
+   "independent": 0.8004798818752307,
+   "joint": 1.0,
+   "frac_independent_exact": 0.6002214839424141,
+   "frac_with_cover_between_removed": 0.3997785160575858,
+   "mean_missing_pairs": 0.3997785160575858,
+   "mean_joint_edges": 2.574750830564784,
+   "mean_independent_edges": 2.662236987818383,
+   "independent_domain_macro": 0.8066458436709416,
+   "unordered_domain_macro": 0.14544722886881867,
+   "per_domain_independent": {
+    "Barman-BDI": 1.0,
+    "Monroe-Fully-Observable": 0.8373015873015873,
+    "Monroe-Partially-Observable": 0.8373015873015873,
+    "PCP": 0.8031767955801105,
+    "Rover": 0.7222222222222222,
+    "Satellite": 0.5,
+    "UM-Translog": 0.7531645569620253,
+    "Woodworking": 1.0
+   }
+  },
+  "3": {
+   "n": 687,
+   "unordered": 0.02259478755111943,
+   "independent": 0.5138282387190685,
+   "joint": 1.0,
+   "frac_independent_exact": 0.2052401746724891,
+   "frac_with_cover_between_removed": 0.7947598253275109,
+   "mean_missing_pairs": 1.3304221251819506,
+   "mean_joint_edges": 3.7059679767103346,
+   "mean_independent_edges": 3.963609898107715,
+   "independent_domain_macro": 0.4873818342151675,
+   "unordered_domain_macro": 0.029090343915343916,
+   "per_domain_independent": {
+    "Monroe-Fully-Observable": 0.6071428571428571,
+    "Monroe-Partially-Observable": 0.6071428571428571,
+    "PCP": 0.5213888888888889,
+    "Rover": 0.3,
+    "UM-Translog": 0.4012345679012346
+   }
+  }
+ }
+}

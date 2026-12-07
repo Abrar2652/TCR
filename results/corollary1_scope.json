@@ -1,0 +1,29 @@
+{
+ "cases": 3262,
+ "gold_only_violations": 0,
+ "unrestricted_lower_than_unordered": 1272,
+ "example": {
+  "n": 3,
+  "gold": [
+   [
+    2,
+    1
+   ]
+  ],
+  "p": 1,
+  "target": [
+   2,
+   1,
+   0
+  ],
+  "added": [
+   [
+    1,
+    0
+   ]
+  ],
+  "unordered_precision": "1/2",
+  "precision": "1/3"
+ },
+ "unordered_is_unique_ord_minimum": true
+}

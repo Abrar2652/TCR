@@ -1,0 +1,487 @@
+{
+ "n_instances": 96,
+ "n_siblings": 217,
+ "inside_target_alphabet": 10,
+ "rows": [
+  {
+   "name": "Blocksworld-GTOHP/p01/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Blocksworld-GTOHP/p01/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 1
+  },
+  {
+   "name": "Blocksworld-GTOHP/p03/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Blocksworld-GTOHP/p03/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 1
+  },
+  {
+   "name": "Childsnack/p01/plan-1",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Childsnack/p01/plan-2",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Childsnack/p01/plan-3",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Childsnack/p01/plan-4",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Childsnack/p01/plan-5",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Childsnack/p02/plan-1",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Childsnack/p02/plan-2",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Childsnack/p02/plan-3",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Childsnack/p02/plan-4",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Childsnack/p02/plan-5",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Depots/p01/plan-1",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Depots/p01/plan-2",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Depots/p01/plan-3",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Depots/p07/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Depots/p16/plan-4",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Depots/p17/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Entertainment/pfile02/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Entertainment/pfile02/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Entertainment/pfile03/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Entertainment/pfile03/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Entertainment/pfile04/plan-1",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Entertainment/pfile04/plan-2",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Entertainment/pfile04/plan-3",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Entertainment/pfile05/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Entertainment/pfile05/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Hiking/p01/plan-3",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Hiking/p01/plan-4",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Hiking/p15/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile07-p-0058-fix-water-main-5-tlt/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile07-p-0058-fix-water-main-5-tlt/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile12-p-0097-clear-road-tree-9-tlt/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile12-p-0097-clear-road-tree-9-tlt/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile15-p-0081-clear-road-tree-1-tlt/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile15-p-0081-clear-road-tree-1-tlt/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile16-p-0062-clear-road-hazard-1-tlt/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile16-p-0062-clear-road-hazard-1-tlt/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile19-p-0037-clear-road-hazard-3-tlt/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Fully-Observable/pfile19-p-0037-clear-road-hazard-3-tlt/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Partially-Observable/pfile07-p-0066-clear-road-wreck-10/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Partially-Observable/pfile07-p-0066-clear-road-wreck-10/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Partially-Observable/pfile12-p-0031-provide-temp-heat-4/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Partially-Observable/pfile12-p-0031-provide-temp-heat-4/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Partially-Observable/pfile16-p-0059-clear-road-hazard-9/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Monroe-Partially-Observable/pfile16-p-0059-clear-road-hazard-9/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p01/plan-1",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p01/plan-2",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p01/plan-3",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p01/plan-4",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p02/plan-1",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p02/plan-2",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p02/plan-3",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p02/plan-4",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p02/plan-5",
+   "n_siblings": 4,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p03/plan-1",
+   "n_siblings": 5,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p03/plan-2",
+   "n_siblings": 5,
+   "inside_target_alphabet": 1
+  },
+  {
+   "name": "Rover-GTOHP/p03/plan-3",
+   "n_siblings": 5,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p03/plan-4",
+   "n_siblings": 5,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p03/plan-5",
+   "n_siblings": 5,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p03/plan-6",
+   "n_siblings": 5,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p04/plan-1",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p04/plan-2",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p04/plan-3",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p06/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Rover-GTOHP/p06/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p01/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p01/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p02/plan-1",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p02/plan-2",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p02/plan-3",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p02/plan-4",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p03/plan-1",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p03/plan-2",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p03/plan-3",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p03/plan-4",
+   "n_siblings": 3,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p04/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Satellite-GTOHP/p04/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Transport/pfile08/plan-1",
+   "n_siblings": 2,
+   "inside_target_alphabet": 2
+  },
+  {
+   "name": "Transport/pfile08/plan-2",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Transport/pfile08/plan-3",
+   "n_siblings": 2,
+   "inside_target_alphabet": 1
+  },
+  {
+   "name": "Transport/pfile09/plan-1",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Transport/pfile09/plan-2",
+   "n_siblings": 2,
+   "inside_target_alphabet": 1
+  },
+  {
+   "name": "Transport/pfile09/plan-3",
+   "n_siblings": 2,
+   "inside_target_alphabet": 2
+  },
+  {
+   "name": "Transport/pfile13/plan-1",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Transport/pfile13/plan-2",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Transport/pfile13/plan-3",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Transport/pfile14/plan-1",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Transport/pfile14/plan-2",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Transport/pfile14/plan-3",
+   "n_siblings": 2,
+   "inside_target_alphabet": 1
+  },
+  {
+   "name": "Woodworking/03--p02-part2/plan-2",
+   "n_siblings": 2,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Woodworking/06--p02-complete/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Woodworking/09--p03-complete/plan-1",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  },
+  {
+   "name": "Woodworking/09--p03-complete/plan-2",
+   "n_siblings": 1,
+   "inside_target_alphabet": 0
+  }
+ ]
+}

@@ -1,0 +1,505 @@
+{
+ "counts": {
+  "methods_all_records": 521,
+  "methods_ge2_subtasks": 334,
+  "methods_with_primitive_unit": 298,
+  "removal_units_primitive": 775,
+  "removal_units_any_subtask": 1140,
+  "units_per_domain": {
+   "Barman-BDI": 11,
+   "Monroe-Fully-Observable": 81,
+   "Monroe-Partially-Observable": 79,
+   "PCP": 504,
+   "Rover": 14,
+   "Satellite": 10,
+   "Transport": 1,
+   "UM-Translog": 72,
+   "Woodworking": 3
+  },
+  "pcp_share": 0.6503225806451612,
+  "primitive_units_gold_partial": 10,
+  "any_subtask_units_gold_partial": 24,
+  "distinct_methods_gold_partial_with_units": 4,
+  "distinct_methods_gold_partial_all": 15,
+  "distinct_methods_gold_partial_ordered_somewhere": 4,
+  "primitive_units_from_ordered_subtasks_keyword": 26,
+  "primitive_units_repeated_labels": 399,
+  "primitive_units_explicit_lost_nonincident": 279,
+  "primitive_units_explicit_redundant_edges": 0,
+  "alg1_equals_direct_all": true,
+  "explicit_incident_eq_covers_all_prim": true
+ },
+ "aggregates": {
+  "exp_expected_subsets": {
+   "n": 775,
+   "removal_weighted": 0.546641833077317,
+   "method_macro": 0.5921118286054168,
+   "n_method_clusters": 298,
+   "domain_macro": 0.6108871673148015,
+   "n_domains": 9,
+   "leave_pcp_out": 0.6023780237802377,
+   "n_leave_pcp_out": 271,
+   "min": 0.25892857142857145,
+   "max": 0.75,
+   "ci95_iid_units_ORIGINAL_METHOD": [
+    0.5353189964157706,
+    0.5576167434715822
+   ],
+   "ci95_method_cluster": [
+    0.5324076551136476,
+    0.561845402981137
+   ]
+  },
+  "exp_expected_closures": {
+   "n": 775,
+   "removal_weighted": 0.546641833077317,
+   "method_macro": 0.5921118286054168,
+   "n_method_clusters": 298,
+   "domain_macro": 0.6108871673148015,
+   "n_domains": 9,
+   "leave_pcp_out": 0.6023780237802377,
+   "n_leave_pcp_out": 271,
+   "min": 0.25892857142857145,
+   "max": 0.75
+  },
+  "exp_worst": {
+   "n": 775,
+   "removal_weighted": 0.2258310291858679,
+   "method_macro": 0.2795354327413292,
+   "n_method_clusters": 298,
+   "domain_macro": 0.3058283824286604,
+   "n_domains": 9,
+   "leave_pcp_out": 0.29249692496924967,
+   "n_leave_pcp_out": 271,
+   "min": 0.0035714285714285713,
+   "max": 0.5,
+   "ci95_iid_units_ORIGINAL_METHOD": [
+    0.21508909370199691,
+    0.23666820276497696
+   ],
+   "ci95_method_cluster": [
+    0.20997341220051383,
+    0.2431244603838746
+   ]
+  },
+  "exp_gap_subsets": {
+   "n": 775,
+   "removal_weighted": 0.5912903225806452,
+   "method_macro": 0.5692873122403324,
+   "n_method_clusters": 298,
+   "domain_macro": 0.5654467537203121,
+   "n_domains": 9,
+   "leave_pcp_out": 0.5654981549815498,
+   "n_leave_pcp_out": 271,
+   "min": 0.5,
+   "max": 0.875
+  },
+  "ind_expected_closures": {
+   "n": 775,
+   "removal_weighted": 0.5291783068783069,
+   "method_macro": 0.5752940073289712,
+   "n_method_clusters": 298,
+   "domain_macro": 0.6017155947846469,
+   "n_domains": 9,
+   "leave_pcp_out": 0.5842233839005057,
+   "n_leave_pcp_out": 271,
+   "min": 0.2855357142857143,
+   "max": 0.75,
+   "ci95_iid_units_ORIGINAL_METHOD": [
+    0.5204592556018823,
+    0.5373919909540877
+   ],
+   "ci95_method_cluster": [
+    0.5134543050623464,
+    0.5452782170819811
+   ]
+  },
+  "ind_expected_cover_subsets": {
+   "n": 775,
+   "removal_weighted": 0.5992834101382488,
+   "method_macro": 0.6314243339953431,
+   "n_method_clusters": 298,
+   "domain_macro": 0.6470334056004529,
+   "n_domains": 9,
+   "leave_pcp_out": 0.6386377613776137,
+   "n_leave_pcp_out": 271,
+   "min": 0.39375,
+   "max": 0.75
+  },
+  "ind_worst": {
+   "n": 775,
+   "removal_weighted": 0.2817357910906298,
+   "method_macro": 0.32271226163843614,
+   "n_method_clusters": 298,
+   "domain_macro": 0.34715100678448746,
+   "n_domains": 9,
+   "leave_pcp_out": 0.33161131611316114,
+   "n_leave_pcp_out": 271,
+   "min": 0.125,
+   "max": 0.5,
+   "ci95_iid_units_ORIGINAL_METHOD": [
+    0.2741981566820276,
+    0.28916129032258064
+   ],
+   "ci95_method_cluster": [
+    0.26899585921325053,
+    0.29515915973967394
+   ]
+  },
+  "exp_worst_str": {
+   "n": 775,
+   "removal_weighted": 0.24947554012811857,
+   "method_macro": 0.29699777621857265,
+   "n_method_clusters": 298,
+   "domain_macro": 0.3121339798472563,
+   "n_domains": 9,
+   "leave_pcp_out": 0.2959218258849255,
+   "n_leave_pcp_out": 271,
+   "min": 0.005952380952380952,
+   "max": 0.5
+  },
+  "ind_worst_str": {
+   "n": 775,
+   "removal_weighted": 0.3129308755760369,
+   "method_macro": 0.3422408840493692,
+   "n_method_clusters": 298,
+   "domain_macro": 0.3540785023056248,
+   "n_domains": 9,
+   "leave_pcp_out": 0.333210332103321,
+   "n_leave_pcp_out": 271,
+   "min": 0.125,
+   "max": 0.5
+  },
+  "n_explicit_incident": {
+   "n": 775,
+   "removal_weighted": 1.367741935483871,
+   "method_macro": 1.279945669542985,
+   "n_method_clusters": 298,
+   "domain_macro": 1.2645652267546315,
+   "n_domains": 9,
+   "leave_pcp_out": 1.2693726937269372,
+   "n_leave_pcp_out": 271,
+   "min": 1,
+   "max": 3
+  },
+  "n_incident_covers": {
+   "n": 775,
+   "removal_weighted": 1.367741935483871,
+   "method_macro": 1.279945669542985,
+   "n_method_clusters": 298,
+   "domain_macro": 1.2645652267546315,
+   "n_domains": 9,
+   "leave_pcp_out": 1.2693726937269372,
+   "n_leave_pcp_out": 271,
+   "min": 1,
+   "max": 3
+  },
+  "alg1_additions_induced": {
+   "n": 775,
+   "removal_weighted": 1.367741935483871,
+   "method_macro": 1.279945669542985,
+   "n_method_clusters": 298,
+   "domain_macro": 1.2645652267546315,
+   "n_domains": 9,
+   "leave_pcp_out": 1.2693726937269372,
+   "n_leave_pcp_out": 271,
+   "min": 1,
+   "max": 3
+  }
+ },
+ "per_domain": {
+  "Barman-BDI": {
+   "exp_expected_subsets": 0.5946969696969697,
+   "exp_expected_closures": 0.5946969696969697,
+   "exp_worst": 0.25,
+   "exp_gap_subsets": 0.5454545454545454,
+   "ind_expected_closures": 0.5453282828282828,
+   "ind_expected_cover_subsets": 0.6212121212121212,
+   "ind_worst": 0.2803030303030303,
+   "exp_worst_str": 0.25,
+   "ind_worst_str": 0.2803030303030303,
+   "n_explicit_incident": 1.1818181818181819,
+   "n_incident_covers": 1.1818181818181819,
+   "alg1_additions_induced": 1.1818181818181819,
+   "n": 11,
+   "n_methods": 9,
+   "n_ordered_kw": 11
+  },
+  "Monroe-Fully-Observable": {
+   "exp_expected_subsets": 0.623525377229081,
+   "exp_expected_closures": 0.623525377229081,
+   "exp_worst": 0.3135802469135802,
+   "exp_gap_subsets": 0.5462962962962963,
+   "ind_expected_closures": 0.5891312299954276,
+   "ind_expected_cover_subsets": 0.6488168724279836,
+   "ind_worst": 0.3376543209876543,
+   "exp_worst_str": 0.3146799268404207,
+   "ind_worst_str": 0.33930041152263374,
+   "n_explicit_incident": 1.1975308641975309,
+   "n_incident_covers": 1.1975308641975309,
+   "alg1_additions_induced": 1.1975308641975309,
+   "n": 81,
+   "n_methods": 49,
+   "n_ordered_kw": 0
+  },
+  "Monroe-Partially-Observable": {
+   "exp_expected_subsets": 0.6229606188466947,
+   "exp_expected_closures": 0.6229606188466947,
+   "exp_worst": 0.3141350210970464,
+   "exp_gap_subsets": 0.5474683544303798,
+   "ind_expected_closures": 0.5897175339896858,
+   "ind_expected_cover_subsets": 0.6488924050632912,
+   "ind_worst": 0.3388185654008439,
+   "exp_worst_str": 0.3152625410220347,
+   "ind_worst_str": 0.34050632911392403,
+   "n_explicit_incident": 1.2025316455696202,
+   "n_incident_covers": 1.2025316455696202,
+   "alg1_additions_induced": 1.2025316455696202,
+   "n": 79,
+   "n_methods": 47,
+   "n_ordered_kw": 0
+  },
+  "PCP": {
+   "exp_expected_subsets": 0.5166725718065004,
+   "exp_expected_closures": 0.5166725718065004,
+   "exp_worst": 0.1899848828420257,
+   "exp_gap_subsets": 0.6051587301587301,
+   "ind_expected_closures": 0.49958065633660875,
+   "ind_expected_cover_subsets": 0.5781226379440665,
+   "ind_worst": 0.25491780045351475,
+   "exp_worst_str": 0.2245014460009466,
+   "ind_worst_str": 0.3020266439909297,
+   "n_explicit_incident": 1.4206349206349207,
+   "n_incident_covers": 1.4206349206349207,
+   "alg1_additions_induced": 1.4206349206349207,
+   "n": 504,
+   "n_methods": 146,
+   "n_ordered_kw": 0
+  },
+  "Rover": {
+   "exp_expected_subsets": 0.5654761904761905,
+   "exp_expected_closures": 0.5654761904761905,
+   "exp_worst": 0.26785714285714285,
+   "exp_gap_subsets": 0.6071428571428571,
+   "ind_expected_closures": 0.5912698412698413,
+   "ind_expected_cover_subsets": 0.6264880952380952,
+   "ind_worst": 0.3392857142857143,
+   "exp_worst_str": 0.27976190476190477,
+   "ind_worst_str": 0.35119047619047616,
+   "n_explicit_incident": 1.4285714285714286,
+   "n_incident_covers": 1.4285714285714286,
+   "alg1_additions_induced": 1.4285714285714286,
+   "n": 14,
+   "n_methods": 9,
+   "n_ordered_kw": 14
+  },
+  "Satellite": {
+   "exp_expected_subsets": 0.675,
+   "exp_expected_closures": 0.675,
+   "exp_worst": 0.4,
+   "exp_gap_subsets": 0.55,
+   "ind_expected_closures": 0.6888888888888889,
+   "ind_expected_cover_subsets": 0.7,
+   "ind_worst": 0.43333333333333335,
+   "exp_worst_str": 0.4,
+   "ind_worst_str": 0.43333333333333335,
+   "n_explicit_incident": 1.2,
+   "n_incident_covers": 1.2,
+   "alg1_additions_induced": 1.2,
+   "n": 10,
+   "n_methods": 6,
+   "n_ordered_kw": 0
+  },
+  "Transport": {
+   "exp_expected_subsets": 0.75,
+   "exp_expected_closures": 0.75,
+   "exp_worst": 0.5,
+   "exp_gap_subsets": 0.5,
+   "ind_expected_closures": 0.75,
+   "ind_expected_cover_subsets": 0.75,
+   "ind_worst": 0.5,
+   "exp_worst_str": 0.5,
+   "ind_worst_str": 0.5,
+   "n_explicit_incident": 1,
+   "n_incident_covers": 1,
+   "alg1_additions_induced": 1,
+   "n": 1,
+   "n_methods": 1,
+   "n_ordered_kw": 1
+  },
+  "UM-Translog": {
+   "exp_expected_subsets": 0.5524305555555555,
+   "exp_expected_closures": 0.5524305555555555,
+   "exp_worst": 0.23912037037037037,
+   "exp_gap_subsets": 0.6041666666666666,
+   "ind_expected_closures": 0.5596720679012346,
+   "ind_expected_cover_subsets": 0.6108796296296296,
+   "ind_worst": 0.30671296296296297,
+   "exp_worst_str": 0.2472222222222222,
+   "ind_worst_str": 0.30671296296296297,
+   "n_explicit_incident": 1.4166666666666667,
+   "n_incident_covers": 1.4166666666666667,
+   "alg1_additions_induced": 1.4166666666666667,
+   "n": 72,
+   "n_methods": 29,
+   "n_ordered_kw": 0
+  },
+  "Woodworking": {
+   "exp_expected_subsets": 0.5972222222222222,
+   "exp_expected_closures": 0.5972222222222222,
+   "exp_worst": 0.2777777777777778,
+   "exp_gap_subsets": 0.5833333333333334,
+   "ind_expected_closures": 0.6018518518518519,
+   "ind_expected_cover_subsets": 0.6388888888888888,
+   "ind_worst": 0.3333333333333333,
+   "exp_worst_str": 0.2777777777777778,
+   "ind_worst_str": 0.3333333333333333,
+   "n_explicit_incident": 1.3333333333333333,
+   "n_incident_covers": 1.3333333333333333,
+   "alg1_additions_induced": 1.3333333333333333,
+   "n": 3,
+   "n_methods": 2,
+   "n_ordered_kw": 0
+  }
+ },
+ "subsets": {
+  "chain_gold_primitive": {
+   "n": 765,
+   "domains": [
+    "Barman-BDI",
+    "Monroe-Fully-Observable",
+    "Monroe-Partially-Observable",
+    "PCP",
+    "Rover",
+    "Satellite",
+    "Transport",
+    "UM-Translog",
+    "Woodworking"
+   ],
+   "exp_expected_subsets": 0.5475855897914721,
+   "exp_expected_closures": 0.5475855897914721,
+   "exp_worst": 0.22686585745409274,
+   "exp_gap_subsets": 0.5898692810457516,
+   "ind_expected_closures": 0.5302810976242349,
+   "ind_expected_cover_subsets": 0.5999276377217554,
+   "ind_worst": 0.2828042328042328,
+   "exp_worst_str": 0.2508194469707519,
+   "ind_worst_str": 0.31440709617180207,
+   "n_explicit_incident": 1.3594771241830066,
+   "n_incident_covers": 1.3594771241830066,
+   "alg1_additions_induced": 1.3594771241830066
+  },
+  "nonchain_gold_primitive": {
+   "n": 10,
+   "domains": [
+    "Monroe-Fully-Observable",
+    "Monroe-Partially-Observable"
+   ],
+   "exp_expected_subsets": 0.47444444444444445,
+   "exp_expected_closures": 0.47444444444444445,
+   "exp_worst": 0.14666666666666667,
+   "exp_gap_subsets": 0.7,
+   "ind_expected_closures": 0.44481481481481483,
+   "ind_expected_cover_subsets": 0.55,
+   "ind_worst": 0.19999999999999998,
+   "exp_worst_str": 0.14666666666666667,
+   "ind_worst_str": 0.19999999999999998,
+   "n_explicit_incident": 2,
+   "n_incident_covers": 2,
+   "alg1_additions_induced": 2
+  },
+  "nonchain_gold_any_subtask_ORIGINAL_n24": {
+   "n": 24,
+   "domains": [
+    "Monroe-Fully-Observable",
+    "Monroe-Partially-Observable"
+   ],
+   "exp_expected_subsets": 0.49259259259259264,
+   "exp_expected_closures": 0.49259259259259264,
+   "exp_worst": 0.17777777777777776,
+   "exp_gap_subsets": 0.7083333333333334,
+   "ind_expected_closures": 0.4626543209876543,
+   "ind_expected_cover_subsets": 0.5555555555555556,
+   "ind_worst": 0.2222222222222222,
+   "exp_worst_str": 0.17777777777777776,
+   "ind_worst_str": 0.2222222222222222,
+   "n_explicit_incident": 2,
+   "n_incident_covers": 2,
+   "alg1_additions_induced": 2
+  },
+  "ordered_subtasks_keyword_primitive": {
+   "n": 26,
+   "domains": [
+    "Barman-BDI",
+    "Rover",
+    "Transport"
+   ],
+   "exp_expected_subsets": 0.5849358974358975,
+   "exp_expected_closures": 0.5849358974358975,
+   "exp_worst": 0.2692307692307692,
+   "exp_gap_subsets": 0.5769230769230769,
+   "ind_expected_closures": 0.5779380341880342,
+   "ind_expected_cover_subsets": 0.6290064102564102,
+   "ind_worst": 0.3205128205128205,
+   "exp_worst_str": 0.27564102564102566,
+   "ind_worst_str": 0.3269230769230769,
+   "n_explicit_incident": 1.3076923076923077,
+   "n_incident_covers": 1.3076923076923077,
+   "alg1_additions_induced": 1.3076923076923077
+  },
+  "explicit_ordering_block_primitive": {
+   "n": 749,
+   "domains": [
+    "Monroe-Fully-Observable",
+    "Monroe-Partially-Observable",
+    "PCP",
+    "Satellite",
+    "UM-Translog",
+    "Woodworking"
+   ],
+   "exp_expected_subsets": 0.5453125331129336,
+   "exp_expected_closures": 0.5453125331129336,
+   "exp_worst": 0.22432449615360162,
+   "exp_gap_subsets": 0.5917890520694259,
+   "ind_expected_closures": 0.5274857128728958,
+   "ind_expected_cover_subsets": 0.5982516371034395,
+   "ind_worst": 0.2803897259838515,
+   "exp_worst_str": 0.24856725892206305,
+   "ind_worst_str": 0.3124451649818806,
+   "n_explicit_incident": 1.369826435246996,
+   "n_incident_covers": 1.369826435246996,
+   "alg1_additions_induced": 1.369826435246996
+  }
+ },
+ "parser_crosscheck": {
+  "files": 73,
+  "identical": 73,
+  "diffs": [],
+  "n_diffs": 0
+ },
+ "affected_census": {
+  "n_primitive_subtasks": 784,
+  "n_affected": 775,
+  "frac_affected": 0.9885204081632653,
+  "mean_local_precision": 0.2347181729834791,
+  "n_unaffected": 9,
+  "methods_with_primitive_subtask": 303,
+  "methods_with_some_unaffected_primitive": 5
+ },
+ "dedup_sensitivity": {
+  "name+structure": {
+   "methods": 572,
+   "primitive_units": 775,
+   "exp_expected_subsets": 0.546641833077317,
+   "exp_worst": 0.2258310291858679,
+   "ind_worst": 0.2817357910906298
+  },
+  "none": {
+   "methods": 3724,
+   "primitive_units": 3756,
+   "exp_expected_subsets": 0.6004415686224791,
+   "exp_worst": 0.2868394695471373,
+   "ind_worst": 0.3198336629646534
+  }
+ }
+}

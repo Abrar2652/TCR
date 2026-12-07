@@ -1,0 +1,210 @@
+{
+ "theorem_A": [
+  {
+   "n": 2,
+   "universe": "all",
+   "retained": "induced",
+   "posets": 3,
+   "cases": 6,
+   "addition_sets": 24,
+   "acyclic_sets": 18,
+   "both_hold": 6,
+   "precision_only_cheaper": 0,
+   "isolated_p": 2,
+   "failures": [],
+   "n_failures": 0,
+   "seconds": 0.0
+  },
+  {
+   "n": 3,
+   "universe": "all",
+   "retained": "induced",
+   "posets": 19,
+   "cases": 57,
+   "addition_sets": 2496,
+   "acyclic_sets": 813,
+   "both_hold": 69,
+   "precision_only_cheaper": 0,
+   "isolated_p": 9,
+   "failures": [],
+   "n_failures": 0,
+   "seconds": 0.0
+  },
+  {
+   "n": 3,
+   "universe": "all",
+   "retained": "explicit",
+   "posets": 19,
+   "cases": 57,
+   "addition_sets": 2688,
+   "acyclic_sets": 915,
+   "both_hold": 75,
+   "precision_only_cheaper": 0,
+   "isolated_p": 9,
+   "failures": [],
+   "n_failures": 0,
+   "seconds": 0.0
+  },
+  {
+   "n": 4,
+   "universe": "incident",
+   "retained": "induced",
+   "posets": 219,
+   "cases": 876,
+   "addition_sets": 56064,
+   "acyclic_sets": 19668,
+   "both_hold": 1356,
+   "precision_only_cheaper": 12,
+   "isolated_p": 76,
+   "failures": [],
+   "n_failures": 0,
+   "seconds": 0.9
+  },
+  {
+   "n": 4,
+   "universe": "incident",
+   "retained": "explicit",
+   "posets": 219,
+   "cases": 876,
+   "addition_sets": 56064,
+   "acyclic_sets": 20148,
+   "both_hold": 1356,
+   "precision_only_cheaper": 12,
+   "isolated_p": 76,
+   "failures": [],
+   "n_failures": 0,
+   "seconds": 0.9
+  },
+  {
+   "n": 4,
+   "universe": "all",
+   "retained": "induced",
+   "posets": 219,
+   "cases": 876,
+   "addition_sets": 1253376,
+   "acyclic_sets": 103620,
+   "both_hold": 1356,
+   "precision_only_cheaper": 12,
+   "isolated_p": 76,
+   "failures": [],
+   "n_failures": 0,
+   "seconds": 12.7
+  },
+  {
+   "n": 4,
+   "universe": "all",
+   "retained": "explicit",
+   "posets": 219,
+   "cases": 876,
+   "addition_sets": 1499136,
+   "acyclic_sets": 136356,
+   "both_hold": 1788,
+   "precision_only_cheaper": 12,
+   "isolated_p": 76,
+   "failures": [],
+   "n_failures": 0,
+   "seconds": 16.9
+  },
+  {
+   "n": 5,
+   "universe": "incident",
+   "retained": "induced",
+   "posets": 4231,
+   "cases": 21155,
+   "addition_sets": 5415680,
+   "acyclic_sets": 1243755,
+   "both_hold": 42775,
+   "precision_only_cheaper": 824,
+   "isolated_p": 1095,
+   "failures": [],
+   "n_failures": 0,
+   "seconds": 84.4
+  }
+ ],
+ "prop2_counterexample": {
+  "retained": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "added": [
+   [
+    2,
+    3
+   ]
+  ],
+  "closure_C": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "implies_a_p": true,
+  "implies_b_p": true,
+  "target_preserved": true,
+  "metrics": {
+   "nC": 2,
+   "nO": 4,
+   "nBoth": 2,
+   "precision": 1.0,
+   "recall": 0.5
+  },
+  "lost_gold_extensions": [
+   [
+    0,
+    1,
+    3,
+    2
+   ],
+   [
+    1,
+    0,
+    3,
+    2
+   ]
+  ],
+  "n_added_nongold": 1,
+  "gold_incident_covers": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "algorithm1_added": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "nO": 4
+ }
+}
