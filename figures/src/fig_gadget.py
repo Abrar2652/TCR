@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 from style import COLUMN_W, PALETTE, apply_style, run_qa, save
 
 NAME = "fig_gadget"
-FIG_H = 1.38
+FIG_H = 1.49
 
 # Gold grammar: a minimal leak gadget whose Alt branch survives target pruning (its direct
 # actions a, b form a subsequence of the target a crit b; tests/test_gadget_pruned.py).
@@ -67,12 +67,12 @@ def rules_for(grammar, inserted):
 def draw_tokens(ax, x, y, tokens, renderer, gap=2.6):
     inv = ax.transData.inverted()
     for tok, kind in tokens:
-        kw = dict(fontsize=7, va="baseline", ha="left")
+        kw = dict(fontsize=8.2, va="baseline", ha="left")
         pad = 0.0
         if kind == "nt":
-            kw.update(fontfamily="DejaVu Sans", fontsize=6.3)
+            kw.update(fontfamily="DejaVu Sans", fontsize=8.2)
         elif kind == "op" and tok == "|":
-            kw.update(fontfamily="DejaVu Sans", fontsize=6.3)
+            kw.update(fontfamily="DejaVu Sans", fontsize=8.2)
         elif kind in ("t", "ins"):
             kw.update(fontstyle="italic")
         if kind == "ins":
@@ -90,15 +90,15 @@ def draw_chips(ax, x, y, string, accepted, renderer):
     inv = ax.transData.inverted()
     fill = "white" if accepted else PALETTE["red_1"]
     for tok in string:
-        t = ax.text(x + 1.5, y, tok, fontsize=7, fontstyle="italic", va="baseline",
+        t = ax.text(x + 1.5, y, tok, fontsize=8.2, fontstyle="italic", va="baseline",
                     ha="left", bbox=dict(boxstyle="square,pad=0.22", fc=fill, ec="black", lw=0.5))
         bb = t.get_window_extent(renderer)
         x += inv.transform((bb.x1, 0))[0] - inv.transform((bb.x0, 0))[0] + 3.0 + 2.6
     mark, col = ("✓", PALETTE["blue_main"]) if accepted else ("✗", PALETTE["red_strong"])
-    ax.text(x + 1.0, y, mark, fontsize=7, fontfamily="DejaVu Sans", color=col,
+    ax.text(x + 1.0, y, mark, fontsize=8.2, fontfamily="DejaVu Sans", color=col,
             va="baseline", ha="left", fontweight="bold")
     note = "gold" if accepted else "gold-rejected"
-    ax.text(x + 9.0, y, note, fontsize=6.5, va="baseline", ha="left",
+    ax.text(x + 9.0, y, note, fontsize=8.2, va="baseline", ha="left",
             color="black" if accepted else PALETTE["red_strong"])
 
 
@@ -124,17 +124,17 @@ def main():
     prov = {}
     for k, (letter, rep, ins, lang, p, r) in enumerate(panels):
         x0 = 4 + k * (W / 2)
-        ax.text(x0, H - 4, f"({letter})", fontsize=8, fontweight="bold", va="top", ha="left")
-        y = H - 15
+        ax.text(x0, H - 4, f"({letter})", fontsize=8.2, fontweight="bold", va="top", ha="left")
+        y = H - 21
         for row in rules_for(rep, ins):
-            draw_tokens(ax, x0 + 18, y, row, renderer)
-            y -= 11.0
+            draw_tokens(ax, x0 + 3, y, row, renderer)
+            y -= 12.0
         y -= 2.0
         ordered = sorted(lang, key=lambda s: (s != TARGET, s))
         for s in ordered:
-            draw_chips(ax, x0 + 18, y, s, s in gold_lang, renderer)
+            draw_chips(ax, x0 + 3, y, s, s in gold_lang, renderer)
             y -= 13.5
-        ax.text(x0 + 18, y + 1.0, f"precision {fmt(p)},  recall {fmt(r)}", fontsize=7.5,
+        ax.text(x0 + 3, y + 1.0, f"precision {fmt(p)},  recall {fmt(r)}", fontsize=8.2,
                 va="baseline", ha="left")
         prov[f"panel_{letter}"] = {
             "repair": "insert crit into Mid" if letter == "a" else "insert crit into Main",

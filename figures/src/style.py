@@ -48,9 +48,9 @@ PALETTE = {
     "teal": "#42949E", "violet": "#9A4D8E",
 }
 
-TICK_PT = 7
-LABEL_PT = 8
-NOTE_PT = 7
+TICK_PT = 8.2
+LABEL_PT = 8.2
+NOTE_PT = 8.2
 EDGE_LW = 0.5
 
 

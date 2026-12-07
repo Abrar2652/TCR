@@ -28,8 +28,20 @@ SVR = "results/select_vs_resolve.jsonl"  # from experiments.select_vs_resolve (o
 LSRC = "results/label_source.jsonl"  # from experiments.label_source (optional)
 LLM = "results/llm_multiplan.jsonl"  # from experiments.llm_multiplan (optional)
 EVAL_CAP = 60
+ENUM_S = 900  # multiplan_repair.ENUM_S
 EPS = 1e-9
 METRICS = ("gw_L", "recall", "gw_window", "precise_share", "gw_L_best", "cost")
+
+
+def complete_of(row):
+    """Whether an arm's optimal pool is known to be completely enumerated.  Rows written before
+    multiplan_repair._solve_pool propagated enumerate_optimal's flag (no ``enum_flag``) set
+    complete = optimal and pool < 300, which a time-cut enumeration (ENUM_S = 900 s) also
+    satisfies; for them the flag is trusted only when solve + enumeration took < 900 s, since
+    only then can the enumeration not have been cut."""
+    if not row or not row.get("complete"):
+        return False
+    return bool(row.get("enum_flag")) or row.get("seconds", ENUM_S) < ENUM_S
 
 
 def _prob(name):
@@ -130,7 +142,7 @@ def _block(recs):
                               max_abs_drop_no_resolve=max(no_res) if no_res else None)
     out["k_eff_short"] = {k: sum(r["n_teacher_available"] < k for r in recs) for k in (1, 2, 4, 8)}
     out["no_window_plans"] = sum(r["n_teacher_available"] == 0 for r in recs)
-    out["pool_complete_k0"] = sum(bool(base(r) and base(r).get("complete")) for r in recs)
+    out["pool_complete_k0"] = sum(complete_of(base(r)) for r in recs)
     return out
 
 
@@ -141,7 +153,7 @@ def _robust(recs, arms_of):
     b4 = lambda r: _query(r, 2, 4)
     out = {}
     # best member of M* is a subsample maximum when the pool is capped or subsampled
-    full = [r for r in recs if base(r).get("complete") and base(r)["evaluated"] == base(r)["pool_size"]]
+    full = [r for r in recs if complete_of(base(r)) and base(r)["evaluated"] == base(r)["pool_size"]]
     def vs_best(rs, f):
         xs = [(f(r)["gw_L"], base(r)["gw_L_best"]) for r in rs if f(r) is not None and f(r).get("gw_L") is not None]
         return dict(n=len(xs), arm=statistics.mean(a for a, _ in xs) if xs else None,
@@ -225,6 +237,23 @@ def _budget(names):
         return None
     return dict(n=len(rows), **{f"mean_c{d}": statistics.mean(L[d]["mean_precision"] for L in rows) for d in (0, 1, 2)},
                 **{f"complete_c{d}": sum(bool(L[d]["complete"]) for L in rows) for d in (0, 1, 2)})
+
+
+def _consumption(recs):
+    """Labels actually consumed by the query arms.  A query row is written only after its label is
+    incorporated and a consistent pool exists, so an instance whose largest recorded budget is
+    below 4 stopped first (no unlabeled splitting string, or a failed re-solve); the fixed-budget
+    arm then carries the last state forward (_query).  Reports both policies side by side."""
+    out = {}
+    for k, arm in ((0, "plans0_queries4"), (2, "plans2_queries4")):
+        fixed = [r for r in recs if _query(r, k, 4) is not None and _query(r, k, 4).get("gw_L") is not None]
+        inc = [r for r in fixed if any(x["k"] == k and x["B"] == 4 for x in r["queries"])]
+        top = [max([x["B"] for x in r["queries"] if x["k"] == k] or [0]) for r in fixed]
+        out[arm] = dict(n_fixed_budget=len(fixed), n_fourth_incorporated=len(inc),
+                        largest_budget_reached={str(b): top.count(b) for b in sorted(set(top))},
+                        fixed_budget=_paired(fixed, lambda r: _query(r, k, 4), lambda r: _teacher(r, 0), "gw_L"),
+                        fourth_incorporated=_paired(inc, lambda r: _query(r, k, 4), lambda r: _teacher(r, 0), "gw_L"))
+    return out
 
 
 def _svr(recs):
@@ -321,6 +350,19 @@ def _llm(recs):
                           for key in ("gw_L", "recall", "gw_window")}
         c["exact_means"] = _means(sub, ex)
         c["llm_minus_exact"] = {key: _paired(sub, f, ex, key) for key in ("gw_L", "recall", "gw_window")}
+        # variation across the three independent samples: each sample index alone, with its
+        # failure-inclusive coverage (instances where that sample succeeded, of all instances)
+        bys = {}
+        for si in sorted({s["sample"] for _, s in samp}):
+            one = {r["name"]: s for r, x in rows for s in x["conds"].get(cond, []) if s["sample"] == si}
+            okr = [r for r, _ in rows if one.get(r["name"], {}).get(need) and one[r["name"]].get("gw_L") is not None]
+            g = lambda r, si=si, one=one: one[r["name"]]
+            bys[str(si)] = dict(instances=len(rows), success=len(okr), failures=len(rows) - len(okr),
+                                llm_gw_L=statistics.mean(g(r)["gw_L"] for r in okr) if okr else None,
+                                exact_gw_L=statistics.mean(ex(r)["gw_L"] for r in okr) if okr else None,
+                                llm_minus_exact_gw_L=_paired(okr, g, ex, "gw_L"),
+                                llm_minus_exact_recall=_paired(okr, g, ex, "recall"))
+        c["by_sample"] = bys
         out[cond] = c
     return out
 
@@ -346,6 +388,10 @@ def run():
                                         n_siblings=sum(x["n_siblings"] for x in rows),
                                         inside_target_alphabet=sum(x["inside_target_alphabet"] for x in rows))
     c2 = [r for r in ok if _in_c2(r)]
+    # arms whose recorded "complete" cannot be trusted (enumeration may have been time-cut)
+    summ["complete_flag_downgraded"] = {str(k): sum(1 for r in ok for t in r["teacher"]
+                                                    if t["k"] == k and t.get("complete") and not complete_of(t))
+                                        for k in (0, 1, 2, 4, 8)}
     summ["cohort2_excluded_missing_arm"] = sum(1 for r in ok if r["n_teacher_available"] >= 2 and not _in_c2(r))
     arms_of = {f"teacher_{k}": (lambda k: lambda r: _teacher(r, k))(k) for k in (0, 2, 8)}
     arms_of.update({f"plans{k}_queries{B}": (lambda k, B: lambda r: _query(r, k, B))(k, B) for k in (0, 2) for B in (4, 8)})
@@ -362,6 +408,7 @@ def run():
     summ["location_cohort2"] = _location({r["name"] for r in c2})
     summ["budget_cohort2"] = _budget([r["name"] for r in c2])
     summ["select_vs_resolve_cohort2"] = _svr(c2)
+    summ["label_consumption_cohort2"] = _consumption(c2)
     summ["label_source_cohort2"] = _label_source({r["name"] for r in c2})
     summ["llm_cohort2"] = _llm(c2)
     by_dom = {}

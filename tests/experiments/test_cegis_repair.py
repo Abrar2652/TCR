@@ -183,3 +183,46 @@ def test_optimal_pool_matches_bruteforce():
         assert {k for _, k, _, _ in pool} == bf, (flawed, target, neg)
         n += 1
     assert n >= 10
+
+
+def test_safe_k_certificate_matches_brute_force():
+    """Starting at K=1 with no cap, the solver stops only at a certified global result
+    (cost <= K, or K >= safe_k = longest valid plan); that result equals brute force, and a
+    certified infeasibility means brute force finds nothing either."""
+    rng = random.Random(77)
+    n = tried = 0
+    while n < 25 and tried < 4000:
+        tried += 1
+        case = _rand_case(rng)
+        if case is None:
+            continue
+        flawed, target = case
+        alpha = set(target)
+        try:
+            lang = sorted(bounded_language(restrict_alphabet(flawed, alpha), 5, cap=2000)
+                          .get(flawed.initial, {}))
+        except Exception:
+            continue
+        lang = [w for w in lang if w and w != target]
+        if not lang:
+            continue
+        neg = rng.sample(lang, min(len(lang), rng.randint(1, 2)))
+        if rng.random() < 0.3:
+            neg = neg + [target]          # contradictory: infeasible
+        pos = [target]
+        bf = brute_min_consistent(flawed, alpha, pos, neg, max_cost=3)
+        s = ConsistentRepairSolver(flawed, alpha, kmax=1)
+        for w in pos:
+            s.add_word(w, True)
+        for w in neg:
+            s.add_word(w, False)
+        r = s.solve(120, k_cap=None)
+        assert r["stop_reason"] in ("certified", "infeasible_certified"), r["stop_reason"]
+        if r["infeasible_certified"]:
+            assert bf is None
+        elif bf is not None:
+            assert r["cost"] == bf
+        else:
+            assert r["cost"] > 3
+        n += 1
+    assert n >= 20

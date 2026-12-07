@@ -41,7 +41,7 @@ from tcr.repair.prune import prune_for_plan
 
 from .agg_multiplan import _in_c2
 from .cegis_repair import ConsistentRepairSolver
-from .multiplan_repair import K_TEACHER, POOL_CAP, SEEDS, Evaluator, _solve_pool
+from .multiplan_repair import K_TEACHER, POOL_CAP, SEEDS, Evaluator, _solve_pool, status_of
 from .to_audit import ROOT, Labeler
 from .to_exact import PCFG
 from .to_selector import _window
@@ -63,7 +63,7 @@ def _lev(a, b):
     return prev[-1]
 
 
-def run_case(name):
+def run_case(name, only=None, k_cap=24):
     inst = load_instance(f"{ROOT}/{name}", name=name)
     T, L = inst.target, len(inst.target)
     alpha = set(T)
@@ -141,12 +141,12 @@ def run_case(name):
                                                  far=[_lev(w, T) for w in far]),
                has_long=len(long_) == 2, has_leak=leak is not None, arms={})
     rec["arms"]["k0"] = dict(cost=r0["cost"], optimal=r0["optimal"],
-                             **ev.pool(pool0, r0["optimal"] and len(pool0) < POOL_CAP))
+                             **ev.pool(pool0, r0["complete"]))
 
     plans = dict(std=std, near=near, far=far, one=std[:1])
     if len(long_) == 2:
         plans["long"] = long_
-    for arm, ws in plans.items():
+    for arm, ws in (plans.items() if not only or "plans" in only else ()):
         if len(ws) < (1 if arm == "one" else 2):
             continue
         S = ConsistentRepairSolver(pf, alpha)
@@ -159,19 +159,19 @@ def run_case(name):
         row = dict(cost=r["cost"], optimal=r["optimal"], unsat=r["unsat"], interrupted=r["interrupted"],
                    kmax=r["kmax"], seconds=round(time.time() - ts, 1))
         if pool is not None:
-            row.update(ev.pool(pool, r["optimal"] and len(pool) < POOL_CAP))
+            row.update(ev.pool(pool, r["complete"]))
         rec["arms"][arm] = row
-    if leak is not None:
+    if leak is not None and (not only or "noisy" in only):
         S = ConsistentRepairSolver(pf, alpha)
         S.add_word(T, True)
         S.add_word(std[0], True)
         S.add_word(leak, True)                    # mislabeled: gold rejects it
         ts = time.time()
-        pool, r = _solve_pool(S)
+        pool, r = _solve_pool(S, k_cap=k_cap)
         row = dict(cost=r["cost"], optimal=r["optimal"], unsat=r["unsat"], interrupted=r["interrupted"],
-                   kmax=r["kmax"], seconds=round(time.time() - ts, 1), leak_len=len(leak))
+                   seconds=round(time.time() - ts, 1), leak_len=len(leak), example_len=len(std[0]), **status_of(r))
         if pool is not None:
-            row.update(ev.pool(pool, r["optimal"] and len(pool) < POOL_CAP))
+            row.update(ev.pool(pool, r["complete"]))
         rec["arms"]["noisy"] = row
     rec["stage"] = "ok"
     return rec

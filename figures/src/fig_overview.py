@@ -1,87 +1,83 @@
-"""fig_overview: the method pipeline (full width, concept figure for the README).
+"""fig_overview: method overview, illustrated step strip (panels 1-4) plus measured results (panel 5).
 
-Demo followed: figures4papers/figure_VIGIL/plot_concept.py (concept-figure patterns: axis
-turned off, rounded boxes with black edges, annotate arrows), with the house rcParams and
-mechanical QA of style.py. Contains no data.
+Panels 1-4 are an illustration of the leak gadget of fig_gadget (S -> Main | Alt, Main -> a Mid b,
+Alt -> a b Mid, crit removed from the shared Mid): the missing action, the two one-action edits,
+what each edit lets the other branch derive, and how two labeled examples select the edit to Mid.
+The strip was generated with the scientific-schematics skill (Nano Banana Pro image model with a
+rubric review; prompt, score and log in assets/overview_steps_*), checked by eye for
+correctness against the gadget, and is used as a fixed raster asset.  It carries no numbers.
+
+Panel 5 is drawn here with the house style of style.py: target-only (teacher_0) and two-example
+(teacher_2) validity and recall from results/multiplan_repair_summary.json, block
+"cohort2"; the case counts printed in the panel are the n and n_recall fields of that block.
+
+Demo followed: figures4papers/figure_VIGIL/plot_concept.py (image panel + annotated axis), with
+the house rcParams, palette and mechanical QA of style.py.
 """
 from __future__ import annotations
 
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
+import json
+from pathlib import Path
 
-from style import PALETTE, TEXT_W, apply_style, run_qa, save
+import matplotlib.pyplot as plt
+from PIL import Image
+
+from style import RESULTS, TEXT_W, apply_style, run_qa, save
 
 NAME = "fig_overview"
-FIG_H = 2.3
-
-
-def box(ax, x, y, w, h, head, lines, fc):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=5",
-                                fc=fc, ec="black", lw=0.6))
-    ax.text(x + w / 2, y + h - 7, head, ha="center", va="top", fontsize=7.5, fontweight="bold",
-            gid="qa-free")
-    for i, ln in enumerate(lines):
-        ax.text(x + w / 2, y + h - 20 - 9.5 * i, ln, ha="center", va="top", fontsize=6.5, gid="qa-free")
-
-
-def arrow(ax, x0, y0, x1, y1):
-    ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
-                arrowprops=dict(arrowstyle="-|>", color="black", lw=0.7, shrinkA=0, shrinkB=0,
-                                mutation_scale=7))
+ASSET = Path(__file__).resolve().parent / "assets" / "overview_steps.png"
+EDGE = 0.8
+RIGHT_W = 1.42                     # inches for panel 5
+SANS = "DejaVu Sans"               # matches the sans-serif lettering of the illustrated strip
+ARMS = [("teacher_0", "Target only", "#8C8C8C", "o"), ("teacher_2", "Two examples", "#0072B2", "s")]
+ROW_LABELS = [("A", 820, 150), ("B", 820, 435)]   # panel-3 row labels, image pixel coordinates
 
 
 def main():
     apply_style()
-    W, H = TEXT_W * 72, FIG_H * 72
-    fig = plt.figure(figsize=(TEXT_W, FIG_H))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, W)
-    ax.set_ylim(0, H)
+    c2 = json.loads((RESULTS / "multiplan_repair_summary.json").read_text())["cohort2"]
+    arms = c2["arms"]
+    n, n_rec = arms["teacher_0"]["n"], arms["teacher_0"]["n_recall"]
+    assert all(arms[k]["n"] == n and arms[k]["n_recall"] == n_rec for k, *_ in ARMS)
+
+    img = Image.open(ASSET).convert("RGB")
+    w_px, h_px = img.size
+    left_w = TEXT_W - RIGHT_W - 0.08
+    fig_h = round(left_w * h_px / w_px + 0.06, 3)
+    fig = plt.figure(figsize=(TEXT_W, fig_h))
+
+    ax = fig.add_axes([0.0, 0.03 / fig_h, left_w / TEXT_W, 1 - 0.06 / fig_h])
+    ax.imshow(img, interpolation="lanczos")
     ax.set_axis_off()
+    for lab, x, y in ROW_LABELS:
+        ax.text(x, y, lab, ha="center", va="center", fontsize=9, fontweight="bold", fontfamily=SANS, gid="qa-free")
 
-    bw, bh, top = 78, 64, H - 8 - 64
-    xs = [6, 6 + (bw + 14), 6 + 2 * (bw + 14)]
-    box(ax, xs[0], top, bw, bh, "Input", ["flawed TO-HTN domain", "(actions removed)", "+ target plan π*"],
-        PALETTE["neutral"])
-    box(ax, xs[1], top, bw, bh, "Target pruning", ["keep methods usable", "for π* (grammar view:", "domain = CFG)"],
-        "white")
-    box(ax, xs[2], top, bw, bh, "Minimum-cost set M*", ["all repairs with the", "fewest insertions,", "enumerated by ASP"],
-        PALETTE["blue_light"])
-    for i in range(2):
-        arrow(ax, xs[i] + bw, top + bh / 2, xs[i + 1], top + bh / 2)
-
-    # three ways of choosing a repair, stacked to the right of M*
-    cw, ch, gap = 114, 40, 6
-    cx = xs[2] + bw + 18
-    cy = [H - 8 - ch - k * (ch + gap) for k in range(3)]
-    box(ax, cx, cy[0], cw, ch, "Precision audit", ["LLM repairs and M* members:", "is the gap a tie-break?"],
-        PALETTE["red_1"])
-    box(ax, cx, cy[1], cw, ch, "Validity queries", ["select within M* by", "few gold yes/no answers"],
-        PALETTE["green_1"])
-    box(ax, cx, cy[2], cw, ch, "Consistent repair", ["re-solve: accept plans labeled", "valid, reject those labeled invalid"],
-        PALETTE["green_2"])
-    for y in cy:
-        arrow(ax, xs[2] + bw, top + bh / 2, cx, y + ch / 2)
-
-    ex = cx + cw + 16
-    ew = W - 6 - ex
-    eh = cy[0] + ch - cy[2]
-    box(ax, ex, cy[2], ew, eh, "Evaluation",
-        ["gw_L: validity of", "fresh draws at |π*|", "window |π*|±2", "recall: held-out", "gold plans",
-         "edit locations vs.", "true removals"],
-        "white")
-    for y in cy:
-        arrow(ax, cx + cw, y + ch / 2, ex, y + ch / 2)
-
-    # bottom strip: what the guarantees say
-    ax.text(6, 15.5, "Theory: equal-cost repairs can differ in language; deciding precision is undecidable for "
-                     "recursive domains;", fontsize=6.5, ha="left", va="baseline", gid="qa-free")
-    ax.text(6, 6.5, "consistent repair is NP-complete, and feasible whenever the labels come from the "
-                    "target-pruned gold domain.", fontsize=6.5, ha="left", va="baseline", gid="qa-free")
-    qa = run_qa(fig, NAME, TEXT_W, FIG_H)
-    out = save(fig, NAME)
-    return {"source": "none (concept figure)", "qa": qa, "files": out}
+    bx = fig.add_axes([(left_w + 0.16) / TEXT_W, 0.33, (RIGHT_W - 0.1) / TEXT_W, 0.56])
+    bx.text(0.0, 1.06, "5  Results", transform=bx.transAxes, fontsize=9, fontweight="bold", fontfamily=SANS,
+            va="bottom", ha="left")
+    ys = {"gw_L": (1.0, f"Validity ({n} cases)"), "recall": (0.0, f"Recall ({n_rec} cases)")}
+    for key, (y0, lab) in ys.items():
+        bx.text(0.0, y0 + 0.36, lab, fontsize=8.2, va="center", fontfamily=SANS)
+        for i, (arm, name, col, mk) in enumerate(ARMS):
+            v = arms[arm][key]
+            y = y0 + 0.10 - 0.24 * i
+            bx.plot([0, v], [y, y], color=col, lw=1.6, solid_capstyle="butt", zorder=2)
+            bx.plot([v], [y], marker=mk, ms=5, mfc=col, mec="black", mew=EDGE, ls="none", zorder=3)
+            bx.text(v + 0.05, y, f"{v:.2f}", fontsize=8.2, va="center", fontfamily=SANS)
+    bx.set(xlim=(0, 1.18), ylim=(-0.45, 1.55), yticks=[], xticks=[0, 0.5, 1.0])
+    bx.set_xticklabels(["0", "0.5", "1"], fontfamily=SANS)
+    for s in ("left", "top", "right"):
+        bx.spines[s].set_visible(False)
+    hs = [plt.Line2D([], [], color=c, lw=1.6, marker=m, ms=5, mfc=c, mec="black", mew=EDGE) for _, _, c, m in ARMS]
+    bx.legend(hs, [a[1] for a in ARMS], loc="upper center", bbox_to_anchor=(0.45, -0.16), ncol=1,
+              prop={"family": SANS, "size": 8.2}, frameon=False, handlelength=1.6)
+    qa = run_qa(fig, NAME, TEXT_W, fig_h)
+    return {"source": "results/multiplan_repair_summary.json",
+            "asset": "figures/src/assets/overview_steps.png (scientific-schematics, reviewed 9.2/10)",
+            "claim": "equal-cost edits differ on the other branch; two examples select the shared edit and raise validity and recall",
+            "qa": qa, "files": save(fig, NAME),
+            "values": {k: {"gw_L": arms[k]["gw_L"], "recall": arms[k]["recall"]} for k, *_ in ARMS}}
 
 
 if __name__ == "__main__":
-    print(main())
+    main()

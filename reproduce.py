@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Single entry point for every experiment, aggregate and figure.
 
-    python reproduce.py fast            # tests + exact fixtures + PO census (minutes, no benchmark download)
+    python reproduce.py fast            # tests + exact fixtures (minutes, no download)
     python reproduce.py full [-j N]     # every experiment (days on one machine; needs data/, see data/README.md)
     python reproduce.py stage NAME      # one stage (names below)
     python reproduce.py figures         # rebuild figures/ from results/
@@ -58,13 +58,18 @@ STAGES = {
                             ["experiments.location_accuracy", "{j}"], ["experiments.select_vs_resolve", "{j}"],
                             ["experiments.label_source", "{j}"], ["experiments.agg_multiplan"]],
                            "to_selector_exec + to_frontier output"),
+    "demo_seeds":         ([["experiments.demo_seeds", "{j}"], ["experiments.demo_seeds", "agg"],
+                            ["experiments.verify_lists"]],
+                           "multiplan_repair output"),
+    "certify":            ([["experiments.certify", "{j}"], ["experiments.certify", "agg"]],
+                           "multiplan_repair output"),
     "aggregate":          ([["experiments.agg_to"], ["experiments.agg_selector"], ["experiments.agg_po_nonchain"],
                             ["experiments.agg_multiplan"]], "stage outputs"),
 }
-FAST = ["tests", "corollary", "estimators", "po_corpus", "po_interact", "po_stringlevel"]
-FULL = FAST + ["formal", "po_learner", "po_nonchain", "to_audit", "to_audit_longlimit", "to_broad",
+FAST = ["tests", "corollary", "estimators"]
+FULL = FAST + ["po_corpus", "po_interact", "po_stringlevel", "formal", "po_learner", "po_nonchain", "to_audit", "to_audit_longlimit", "to_broad",
                "to_selector_synthetic", "to_selector_ipc", "to_selector_bound", "to_selector_exec",
-               "imprecision_sources", "to_frontier", "multiplan_repair", "aggregate"]
+               "imprecision_sources", "to_frontier", "multiplan_repair", "demo_seeds", "certify", "aggregate"]
 # Not part of `full`: the LLM baseline queries a paid API (needs ANTHROPIC_API_KEY); its
 # responses are evaluated offline and the evaluated records ship in results/.
 STAGES["llm_baseline"] = ([["experiments.llm_multiplan", "submit"], ["experiments.llm_multiplan", "collect", "{j}"],

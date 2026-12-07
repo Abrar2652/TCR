@@ -67,7 +67,7 @@ def run_case(name):
         return dict(name=name, stage="no_pool")
     two = teach[:2]
     kept = [p for p in pool if all(accepts(p[0], w) for w in two)]
-    rec = dict(name=name, mstar_size=len(pool), mstar_complete=bool(r["optimal"]) and len(pool) < 300,
+    rec = dict(name=name, mstar_size=len(pool), mstar_complete=bool(r["complete"]),
                n_consistent_in_mstar=len(kept))
     if kept:
         ev = Evaluator(Labeler(inst.gold, alpha), L, held)

@@ -89,7 +89,7 @@ versions.
   parameters, through the batch API. Responses are decoded and verified locally: a response must
   be a legal insertion-only repair that derives π\* (and both example plans in the second
   condition).
-* **Hardware.** One machine with two Intel Xeon Gold 5215 CPUs (40 cores) and 754 GB RAM; Python
+* **Hardware.** One machine with two Intel Xeon Gold 5215 CPUs (40 cores) and 754 GB RAM, Ubuntu 22.04 LTS (Linux 5.15); Python
   3.10.12, clingo 5.8.0, NumPy 2.2.6. No GPU is used. The machine was shared, so timeouts depend
   on load.
 
@@ -130,7 +130,7 @@ python -m venv .venv && . .venv/bin/activate
 pip install -e ".[experiments,figures,dev]"     # clingo 5.8.0, numpy, matplotlib, pytest
 
 python reproduce.py list          # stages in run order and what each needs
-python reproduce.py fast          # tests + exact fixtures + PO census: minutes, no benchmark download
+python reproduce.py fast          # tests + exact fixtures: minutes, no download
 python reproduce.py figures       # rebuild figures/ from the shipped results/
 # after downloading the data (data/README.md):
 python reproduce.py full -j 16    # every experiment

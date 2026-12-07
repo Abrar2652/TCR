@@ -1,0 +1,80 @@
+{
+ "n_tasks": 37,
+ "n_done": 37,
+ "sib": {
+  "n": 12,
+  "ok": 12,
+  "certified": 12,
+  "cost_unchanged": 12,
+  "cost_max": 64,
+  "enum_cap_reached": 11,
+  "gw_L_changed": 8,
+  "gain_archived": {
+   "gw_L": {
+    "n": 90,
+    "mean": 0.10256592205376927,
+    "ci95_cluster_problem": [
+     0.05676853078682506,
+     0.15843239850427351
+    ],
+    "improved": 57,
+    "tied": 24,
+    "harmed": 9
+   },
+   "recall": {
+    "n": 69,
+    "mean": 0.10347338288472224,
+    "ci95_cluster_problem": [
+     0.048433253657568724,
+     0.1674448693197062
+    ],
+    "improved": 42,
+    "tied": 12,
+    "harmed": 15
+   }
+  },
+  "gain_certified_rows": {
+   "gw_L": {
+    "n": 90,
+    "mean": 0.10682428591213314,
+    "ci95_cluster_problem": [
+     0.06275183170650125,
+     0.16098075145276536
+    ],
+    "improved": 57,
+    "tied": 24,
+    "harmed": 9
+   },
+   "recall": {
+    "n": 69,
+    "mean": 0.10347338288472224,
+    "ci95_cluster_problem": [
+     0.048433253657568724,
+     0.1674448693197062
+    ],
+    "improved": 42,
+    "tied": 12,
+    "harmed": 15
+   }
+  }
+ },
+ "noisy": {
+  "n": 89,
+  "solved": 57,
+  "unsat_at_24": 30,
+  "certified_by_bound": 7,
+  "certified": 29,
+  "unsat_feasible_above_24": [],
+  "unsat_unresolved": [
+   "Rover-GTOHP/p06/plan-2"
+  ],
+  "interrupted": 2,
+  "interrupted_outcome": {
+   "Blocksworld-GTOHP/p03/plan-1": "interrupted",
+   "Blocksworld-GTOHP/p03/plan-2": "interrupted"
+  },
+  "unresolved_stop": {
+   "Rover-GTOHP/p06/plan-2": "interrupted"
+  }
+ }
+}

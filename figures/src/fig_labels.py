@@ -51,15 +51,15 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(TEXT_W, 1.85))
     fig.subplots_adjust(left=0.075, right=0.99, bottom=0.215, top=0.93, wspace=0.2)
     ticks = [0, 1, 2, 4, 6, 8, 10]
-    for ax, key, ylab in ((axes[0], "gw_L", r"$\mathrm{gw}_L$ (fresh draws)"), (axes[1], "recall", "Recall (unseen gold plans)")):
+    for ax, key, ylab in ((axes[0], "gw_L", r"$\mathrm{gw}_L$ (fresh draws)"), (axes[1], "recall", "Recall (reference draws)")):
         if key == "gw_L":
-            ax.axhline(best, color="black", ls="--", lw=1.0, alpha=0.6, zorder=1, label="Best in $M^*$")
+            ax.axhline(best, color="black", ls="--", lw=1.0, alpha=0.6, zorder=1, label="Best evaluated")
         for arm, pts in series.items():
             lab, col, ls, mk = STYLE[arm]
             line(ax, [x for x, _ in pts], [p[key] for _, p in pts], lab, col, ls, mk)
         ax.set_xticks(ticks)
         ax.set_xlim(-0.4, 10.4)
-        ax.set_xlabel("Labels per instance")
+        ax.set_xlabel("Feedback budget per instance")
         ax.set_ylabel(ylab)
     lo = min(min(p[k] for pts in series.values() for _, p in pts) for k in ("gw_L", "recall"))
     for ax in axes:

@@ -84,9 +84,9 @@ def main():
                 ecolor="black", elinewidth=0.6, capsize=2.0, capthick=0.6, zorder=3)
     for xi, v, h, ci in zip(x, vals, hi, has_ci):
         top = v + (h if ci else 0.0)
-        ax.text(xi, top + 0.035, f"{v:.3f}", ha="center", va="bottom", fontsize=7)
+        ax.text(xi, top + 0.035, f"{v:.3f}", ha="center", va="bottom", fontsize=8.2)
     ax.set_xticks(x)
-    ax.set_xticklabels([t[1] for t in TIERS], fontsize=7, linespacing=0.95)
+    ax.set_xticklabels([t[1] for t in TIERS], fontsize=8.2, linespacing=0.95)
     ax.tick_params(axis="x", length=0, pad=2.5)
     ax.set_xlim(-0.55, len(x) - 0.45)
     ax.set_ylim(0, 1.15)
@@ -128,14 +128,14 @@ def main():
     xe = np.arange(len(ETAS))
     wdt, gap = 0.34, 0.05
     bars_b = ax.bar(xe - (wdt + gap) / 2, c["bayes"], width=wdt, color=PALETTE["blue_main"],
-                    edgecolor="black", linewidth=0.6, label="Bayesian (MAP)", zorder=2)
+                    edgecolor="black", linewidth=0.6, label="Bayesian", zorder=2)
     bars_e = ax.bar(xe + (wdt + gap) / 2, c["eliminate"], width=wdt, color=PALETTE["neutral"],
                     edgecolor="black", linewidth=0.6, label="Elimination", zorder=2)
     for bars in (bars_b, bars_e):
         for bar in bars:
             v = bar.get_height()
             ax.text(bar.get_x() + bar.get_width() / 2, v + 0.025, f"{v:.2f}", ha="center",
-                    va="bottom", fontsize=6.5)
+                    va="bottom", fontsize=8.2)
     ax.set_xticks(xe)
     ax.set_xticklabels([f"{float(e):g}" for e in ETAS])
     ax.tick_params(axis="x", length=0)
@@ -145,7 +145,7 @@ def main():
     ax.set_xlabel(r"Label noise $\eta$ (after 32 queries)")
     ax.set_ylabel("Exactly-gold share")
     ax.legend(loc="upper center", ncols=2, bbox_to_anchor=(0.5, 1.02), handlelength=1.2,
-              columnspacing=0.8)
+              columnspacing=0.45)
 
     for ax, letter in zip(axes, "abc"):
         panel_label(ax, letter, dx_pt=-30)

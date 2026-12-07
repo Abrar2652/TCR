@@ -60,12 +60,12 @@ def main():
     assert s_gpt["ecdf_at_half"] > s_o4["ecdf_at_half"]
     ax.annotate(f"{s_gpt['n_below_half']}/{s_gpt['n']} below 0.5",
                 xy=(THRESH, s_gpt["ecdf_at_half"]), xytext=(0.08, 0.86),
-                fontsize=7, color=MODELS["gpt-oss-120b"][1], ha="left", va="center",
+                fontsize=8.2, color=MODELS["gpt-oss-120b"][1], ha="left", va="center",
                 arrowprops=dict(arrowstyle="->", lw=0.6, color=MODELS["gpt-oss-120b"][1],
                                 shrinkA=1, shrinkB=1.5))
     ax.annotate(f"{s_o4['n_below_half']}/{s_o4['n']} below 0.5",
                 xy=(THRESH, s_o4["ecdf_at_half"]), xytext=(0.60, 0.47),
-                fontsize=7, color=MODELS["o4-mini"][1], ha="left", va="center",
+                fontsize=8.2, color=MODELS["o4-mini"][1], ha="left", va="center",
                 arrowprops=dict(arrowstyle="->", lw=0.6, color=MODELS["o4-mini"][1],
                                 shrinkA=1, shrinkB=1.5))
     ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(1.0, 0.02))

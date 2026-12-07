@@ -153,24 +153,55 @@ class ConsistentRepairSolver:
         best["interrupted"] = not finished
         return best
 
-    def solve(self, time_limit: float = 600.0, k_cap: int = 24):
-        """Return dict(cost, atoms, optimal, unsat, interrupted, kmax)."""
+    def safe_k(self):
+        """Per-slot bound that certifies global results: max(1, longest plan labeled valid).
+
+        A slot with more than that many insertions makes its method's every expansion longer
+        than every valid plan (each inserted action yields one terminal), so no valid plan's
+        derivation uses the method; replacing all of the method's insertions by one switch-off
+        edit keeps the repair consistent and does not raise its cost.  Hence some global optimum
+        (and, if any consistent repair exists, some consistent repair) fits this bound.  Needs
+        the switch-off edit; without it only cost <= K certifies."""
+        if not self.allow_off:
+            return None
+        return max([1] + [len(w) for w, positive in self.words if positive])
+
+    def solve(self, time_limit: float = 600.0, k_cap: int | None = 24):
+        """Return dict(cost, atoms, optimal, unsat, interrupted, kmax, ...status).
+
+        optimal               the optimum is proved at the current per-slot bound K
+        global_certified      ... and it is the global optimum (cost <= K, or K >= safe_k)
+        infeasible_at_k       no consistent repair within bound K
+        infeasible_certified  ... and none at all (K >= safe_k)
+        stop_reason           certified | interrupted | k_cap | infeasible_certified
+        k_cap=None raises K up to safe_k() when needed (default 24 keeps the archived protocol)."""
         t0 = time.time()
+        ks = self.safe_k()
+        cap = k_cap if k_cap is not None else max(self.kmax, ks or self.kmax)
         while True:
             left = time_limit - (time.time() - t0)
             r = self._solve_once(max(1.0, left))
-            if r["interrupted"] or self.kmax >= k_cap:
+            if r["interrupted"]:
                 break
+            done_unsat = r["unsat"] and ks is not None and self.kmax >= ks
+            done_opt = (not r["unsat"] and r["optimal"]
+                        and (r["cost"] <= self.kmax or (ks is not None and self.kmax >= ks)))
+            if done_unsat or done_opt or self.kmax >= cap:
+                break
+            self.rebuilds += 1
             if r["unsat"]:
-                self.rebuilds += 1
-                self._build(min(k_cap, self.kmax * 2))
-                continue
-            if r["cost"] > self.kmax:
-                self.rebuilds += 1
-                self._build(min(k_cap, r["cost"]))
-                continue
-            break
+                self._build(min(cap, self.kmax * 2))
+            else:
+                self._build(min(cap, max(r["cost"], self.kmax + 1)))
         r["kmax"] = self.kmax
+        r["safe_k"] = ks
+        r["infeasible_at_k"] = bool(r["unsat"])
+        r["infeasible_certified"] = bool(r["unsat"] and ks is not None and self.kmax >= ks)
+        r["global_certified"] = bool(r["atoms"] is not None and r["optimal"]
+                                     and (r["cost"] <= self.kmax or (ks is not None and self.kmax >= ks)))
+        r["stop_reason"] = ("interrupted" if r["interrupted"] else
+                            "certified" if r["global_certified"] else
+                            "infeasible_certified" if r["infeasible_certified"] else "k_cap")
         r["seconds"] = time.time() - t0
         return r
 
@@ -199,7 +230,8 @@ class ConsistentRepairSolver:
         return rest, key, len(atoms), n_off
 
 
-def enumerate_optimal(solver: "ConsistentRepairSolver", cost: int, cap: int, time_limit: float):
+def enumerate_optimal(solver: "ConsistentRepairSolver", cost: int, cap: int, time_limit: float,
+                      status: dict | None = None):
     """All (up to cap) distinct repairs of exactly the optimal cost under the current labels.
 
     Enumeration is projected on ins/4.  clingo warns that optimization under projection
@@ -207,7 +239,8 @@ def enumerate_optimal(solver: "ConsistentRepairSolver", cost: int, cap: int, tim
     choice (positive recursion has a unique stable model), so each projected model is one
     full model and no optimal repair is skipped.  Tests compare with brute force.
 
-    Returns (list of (Domain, key, n_insert, n_off), complete flag)."""
+    Returns (list of (Domain, key, n_insert, n_off), complete flag).  If ``status`` is a dict
+    it receives enum_exhausted, enum_cap_reached, enum_interrupted and n_distinct."""
     ctl = solver.ctl
     ctl.configuration.solve.opt_mode = f"optN,{cost}"
     ctl.configuration.solve.models = 0
@@ -232,5 +265,9 @@ def enumerate_optimal(solver: "ConsistentRepairSolver", cost: int, cap: int, tim
         res = h.get()
     ctl.configuration.solve.opt_mode = "opt"
     ctl.configuration.solve.models = 1
-    complete = bool(finished and res.exhausted and len(seen) < cap)
+    cap_reached = len(seen) >= cap
+    complete = bool(finished and res.exhausted and not cap_reached)
+    if status is not None:
+        status.update(enum_exhausted=complete, enum_cap_reached=cap_reached, enum_interrupted=not finished,
+                      n_distinct=len(seen))
     return [seen[k] for k in sorted(seen)], complete

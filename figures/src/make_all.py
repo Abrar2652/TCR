@@ -10,6 +10,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import fig_audit  # noqa: E402
+import fig_ceiling  # noqa: E402
+import fig_detect  # noqa: E402
 import fig_feedback  # noqa: E402
 import fig_gadget  # noqa: E402
 import fig_labels  # noqa: E402
@@ -20,7 +22,7 @@ from style import FIG_DIR, dump_json  # noqa: E402
 
 def main():
     prov, bad = {}, 0
-    for mod in (fig_overview, fig_gadget, fig_audit, fig_feedback, fig_po, fig_labels):
+    for mod in (fig_overview, fig_gadget, fig_audit, fig_feedback, fig_po, fig_labels, fig_detect, fig_ceiling):
         res = mod.main()
         res["script"] = f"src/{mod.__name__}.py"
         prov[mod.NAME] = res
